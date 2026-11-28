@@ -4,7 +4,7 @@
 >
 > **Dự án đã hoàn thành phần trong phạm vi (05/10/2026); 06/10 lấp các màn còn trống ở ERP, dự án và sự cố mẫu tự làm mới, trang đầu giám đốc nhanh hơn, gỡ đồ chết trong kho (mục A `2cd`, `2ce`, `2cf`; production có tới `115`).** Web khách và ERP 13 module chạy thật trên production. Đợt soát cuối: 115 trang × 390/1440 không lỗi, 449 liên kết không hỏng, nút quay lại đúng cấp, trọn bộ Playwright xanh (trừ hai bài chập chờn quen), chữ đã viết lại hết giọng máy, có dữ liệu có cấu trúc cho máy tìm kiếm. Còn lại, không làm được bằng code: kiểm phân quyền bằng đăng nhập thật (`A15-QUYEN-01`), kho demo tách riêng (tốn tiền), cổng ngoại tuyến (cần máy cầm tay), thiết bị và dịch vụ ngoài (GPS thuyền, camera AI, NFC, hoá đơn điện tử; trợ lý đọc số liệu bằng AI cần khoá API; ghi ở màn Future planning). Việc mới chỉ mở khi chủ dự án giao.
 >
-> **Không có kế hoạch nào đang chạy** (04/10/2026): Gói A và đợt thí điểm Tam Cốc (TC) đã xong hoặc đã gạch, tệp kế hoạch dời vào `docs/archive/`. Việc mới lấy từ mục C.
+> **Kế hoạch đang chạy (28/11/2026): `docs/plans/VN_CONG_CHUNG.md`**, trang du lịch Việt Nam chín vùng: `/` thành câu chuyện Việt Nam, Ninh Bình dời sang `/ninh-binh`, vùng khác có ERP theo dõi (mã việc `VN-01`…`VN-09`). Đọc mục "Đã chốt" và "Ba điểm chủ dự án quyết" trước khi làm. Gói A và đợt thí điểm Tam Cốc (TC) đã xong, tệp kế hoạch ở `docs/archive/`.
 >
 > Sau mỗi đầu việc: sửa mục A, C của tệp này và thêm **một dòng** vào mục F. Không kể lể dài ở đây; lý lẽ dài để trong commit hoặc chú thích mã. Không tạo tài liệu trạng thái mới.
 
@@ -157,6 +157,8 @@
 
 ## C. Việc tiếp theo
 
+**Kế hoạch VN (28/11, `docs/plans/VN_CONG_CHUNG.md`), việc kế tiếp: `VN-01`** (dữ liệu chín vùng, tra nguồn). Chưa đợt nào có mã. PR #1 `danh-gia-ngoai` (27/11, chưa merge): đã chấm, **giữ phần máy lấy dữ liệu, bỏ màn ERP `/erp/khach-noi-gi`**, lấy về ở `VN-04` theo mục 7 của kế hoạch, rồi đóng PR. Đoạn PR ghi `npm run build` hỏng vì `SecurityFatalError` là sai (production build được trên Next 16.4.2). Chờ chủ dự án: Secrets `APIFY_TOKEN`, `GEMINI_API_KEY` trước `VN-04`; tài khoản Zalo cho `VN-07`.
+
 **Bảo mật `2ea` (25/10), còn mở:** (1) đã deploy, trang khách production sạch; còn soát ERP production bằng đăng nhập giám đốc (trò chuyện Realtime, thông báo đẩy, bản đồ thuyền, in phiếu, PWA) và theo dõi log `[csp]`; CSP chặn nhầm thì sửa `domain/bao-mat.ts`, đừng nới `script-src`. (2) sửa ba spec cũ `public-ticket-lookup`, `public-ngon-ngu`, `erp-access` (mobile) cho khớp giao diện `2ds`/`2dz`. (3) việc ngoài mã, chờ chủ dự án: soát mật khẩu sáu vai trên Vercel không trùng giá trị dự phòng trong `lib/erp/demo-data.ts` (repo công khai); giới hạn khoá MapTiler theo tên miền ở bảng điều khiển MapTiler; bật chống mật khẩu đã lộ và MFA ở Supabase Auth; bật Deployment Protection cho bản preview Vercel.
 
 **Dữ liệu thử thật trên production, chờ dọn (13/10, chủ dự án cho tạo dữ liệu thật khi bấm thử, dọn sau 3–5 lượt; không xoá theo khoảng thời gian, chỉ đúng các mã này):** phiếu quầy `PT-1C90B6B7314D` (Tràng An, 250.000 đ tiền mặt, giám đốc bán) và vé `QUAY-84A1ADE01B38` (đã gắn số thử `0999999901`, đã quét cổng 11:19 → 1 lượt tích); đơn web `NBJ-DA621315183F` + vé `WEB-6D48AB618425` (Di sản một ngày, 2 người lớn, 14/10 08:00, số `0999999902`, đã trả QR giả lập); hai lượt giữ chỗ 09:00 và 10:00 14/10 cùng số, tự hết hạn; đơn web `NBJ-E8727D957E3E` + vé `WEB-F140070655E2`; mã mời `MOI-D72C8B` của số `0999999901` và đơn giữ chỗ `NBJ-613953434A5B` (vé Tam Cốc có mã mời, không trả, tự hết hạn) (13/10 tối `2dx`: đơn web `NBJ-F0D280B9B83B` + vé `WEB-2E0DB2464368`, Vé Tràng An 2 người lớn 14/10, số `0999999903`, trả QR giả lập, kèm đoàn web `DOAN-3FAF19B9D2` "Đoàn thử web 13/10") (Vé Tràng An, 2 người lớn, 14/10 13:00, số `0999999901`, trả QR giả lập 500.000, dùng để thử tra bằng số).
@@ -217,7 +219,7 @@
 
 **Tài liệu khách hàng**, bản gốc `Bao_cao_tong_the_he_sinh_thai_so_du_lich_Ninh_Binh.docx` trên máy chủ dự án (lưu trữ `2am`):
 - Đã làm 30/09: hàng chờ ảo Tam Cốc, audio guide theo vị trí, cổng đại lý kèm hoa hồng, kiosk (mục A).
-- Không làm: chăm sóc sau chuyến đi bằng tin nhắn/email (chủ dự án chốt không mua dịch vụ gửi tin), Zalo Mini App, Wallet (cần tài khoản bên thứ ba).
+- Không làm: chăm sóc sau chuyến đi bằng tin nhắn/email (chủ dự án chốt không mua dịch vụ gửi tin), Wallet (cần tài khoản bên thứ ba). Zalo Mini App: chủ dự án mở lại 28/11, là việc `VN-08`.
 
 ## D. Chỗ nằm của các phần mới (26/09)
 
@@ -253,6 +255,7 @@
 
 ## F. Nhật ký rút gọn (mỗi đợt một dòng; chi tiết `grep` mã trong lưu trữ)
 
+- 28/11 `2ec`: chủ dự án duyệt kế hoạch `docs/plans/VN_CONG_CHUNG.md`, đổi scope: trang du lịch Việt Nam chín vùng ở `/`, Ninh Bình sang `/ninh-binh`, ERP theo dõi cho vùng khác, đánh giá Google Maps/Tripadvisor ra trang chính (2 lần/ngày, miễn phí); quyết thẻ quốc tế giả lập, mở lại Zalo mini app, giảm vé cổ phục ở Tràng An/Bái Đính chứ không ở Hoa Lư. Chưa có mã.
 - 25/10 `2ea`: soát và nâng bảo mật: Next 16.4.2 (vá lỗ chạy mã từ xa), zod, vitest, MapLibre 6 (sửa worker), `npm audit` 0; CSP có nonce + strict-dynamic, đầu trang bảo mật mọi đường dẫn; giới hạn lượt gọi `/api` lưu kho (`134`) và chặn lệnh ghi từ trang khác ở `proxy.ts`; bỏ khoá ký viết cứng ở 10 tệp. Kiểm: PGlite 134 + quyền mặc định Supabase, production 42501 cho `anon`, Vitest 2.079, Edge 18 trang không vi phạm CSP, Playwright 146 xanh / 21 đỏ do spec cũ. Deploy `e97803b`: 15 trang khách production không vi phạm CSP, log không lỗi.
 - 24/10 `2dz`: Văn bản & hợp đồng (mẫu PDF ký HMAC, mã hoá AES-256, cổng soát chữ ký + băm + luật + đối chiếu + AI góp ý, bản thử điền đúng/sai/bị sửa/ngoài hệ thống) và Trò chuyện (riêng, nhóm, tệp, thẻ gắn phần dự án, giao thành việc, Realtime có lối hỏi lại). Migration `132`, `133` đã áp, deploy `fa658c2`; Realtime kênh công khai thử được trên Supabase production. Kiểm: PGlite, tsc, lint, Vitest 2.059, build, Edge 390/1440 ở máy. Chưa kiểm luồng đăng nhập trên production.
 - 14/10 `2dy`: tài liệu hướng dẫn viết lại thành Sổ tay vận hành (mục đích từng chức năng, văn hoá Ninh Bình có nguồn, một ngày từ A tới Z, hai cột), PDF 62 trang; thêm Tra khách, Công ty lữ hành vào bản đồ chức năng. Chưa chụp lại ảnh production (thiếu mật khẩu giám đốc). Kiểm: tsc, lint, Vitest, build, Edge 390/1280, pdf.js.

@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 Read `docs/HANDOFF.md` in full before making any change — it holds the current true state, known defects and ranked work queue. Then read the **active plan named at the top of HANDOFF**, but only the sections HANDOFF routes to for the current phase. No other document is required by default.
 
-- `docs/plans/` holds the active execution plan when there is one. At most one plan may be marked active at a time in `docs/HANDOFF.md`. As of 04/10/2026 none is active: Gói A and the Tam Cốc (TC) plans are finished and moved to `docs/archive/`; new work comes from section C of `docs/HANDOFF.md`.
+- `docs/plans/` holds the active execution plan when there is one. At most one plan may be marked active at a time in `docs/HANDOFF.md`. As of 28/11/2026 the active plan is `docs/plans/VN_CONG_CHUNG.md` (nine-region Vietnam tourism site at `/`, Ninh Bình moves to `/ninh-binh`). Gói A and the Tam Cốc (TC) plans are finished and in `docs/archive/`.
 - `docs/reference/` is consulted **only** when the active phase needs it; `docs/HANDOFF.md` says which file maps to which task.
 - `docs/archive/` is historical evidence. Never conclude current state from it.
 - After finishing a task, update the state, defect and work-queue sections of `docs/HANDOFF.md`. **Do not create another status document** — a sprawl of 17 overlapping docs is exactly what this structure replaced.

@@ -44,9 +44,10 @@ export type DestinationCatalogItem = {
   coordinates: readonly [number, number];
   /**
    * True for a destination the operator runs that lies outside the mapped
-   * Ninh Bình tourism core. Tam Chúc is in Hà Nam; pretending otherwise would
-   * either move the map's bounds to somewhere nobody calls Ninh Bình, or drop
-   * the site the ERP handles most heavily off the public web entirely.
+   * Ninh Bình tourism core. Tam Chúc was in Hà Nam until Nghị quyết
+   * 202/2025/QH15 folded Hà Nam into Ninh Bình province, but it still lies
+   * about an hour north of the karst core; widening the map's bounds to reach
+   * it would shrink every other pin to a dot.
    */
   outsideTourismCore?: boolean;
   suggestedMinutes: number;
@@ -651,9 +652,9 @@ export const DESTINATIONS: readonly DestinationCatalogItem[] = [
     // W3: Tam Chúc is the site the ERP handles most heavily -- its own manager,
     // its own incidents, its own shift closes -- and it appeared nowhere on the
     // visitor-facing web. A client comparing the two screens found a place the
-    // internal system runs and the public one denies exists. It sits in Hà Nam
-    // rather than Ninh Bình, which the copy says outright instead of quietly
-    // absorbing it into the region.
+    // internal system runs and the public one denies exists. It was in Hà Nam
+    // until 2025; since Nghị quyết 202/2025/QH15 it belongs to Ninh Bình
+    // province, though it stays outside the mapped karst core.
     id: "10000000-0000-4000-8000-000000000009",
     regionId: CORE_IDS.regionId,
     regionKey: REGION_KEY,
@@ -664,8 +665,8 @@ export const DESTINATIONS: readonly DestinationCatalogItem[] = [
       en: "Vast scale, an open lake and a long walking rhythm.",
     },
     description: {
-      vi: "Quần thể tâm linh quy mô lớn bên hồ, thuộc tỉnh Hà Nam, cách trung tâm Ninh Bình khoảng một giờ xe.",
-      en: "A large lakeside spiritual complex in Ha Nam province, about an hour by road from central Ninh Binh.",
+      vi: "Quần thể tâm linh quy mô lớn bên hồ, trước thuộc Hà Nam, từ năm 2025 thuộc tỉnh Ninh Bình, cách vùng Tràng An khoảng một giờ xe.",
+      en: "A large lakeside spiritual complex, formerly in Ha Nam and part of Ninh Binh province since 2025, about an hour by road from Trang An.",
     },
     story: {
       vi: "Nhiều người ghép Tam Chúc với Bái Đính trong cùng một ngày. Các điện cách nhau xa, nên tính trước thời gian đi bộ và đi xe điện, nhất là mùa lễ hội.",

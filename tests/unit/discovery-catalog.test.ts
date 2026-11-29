@@ -44,7 +44,7 @@ describe("Ninh Bình discovery catalog and local map", () => {
     const { south, west, north, east } = NINH_BINH_TOURISM_CORE.bounds;
     for (const destination of DESTINATIONS) {
       // A destination the operator runs but which genuinely sits outside the
-      // mapped core (Tam Chúc is in Hà Nam) declares that instead of being
+      // mapped core (Tam Chúc, ex-Hà Nam, Ninh Bình province since 2025) declares that instead of being
       // quietly dragged inside the bounds. The rule still binds everything
       // else -- widening the box to swallow it would have made "Ninh Bình
       // tourism core" mean nothing.

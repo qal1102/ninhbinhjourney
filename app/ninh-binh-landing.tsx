@@ -638,8 +638,8 @@ const ZIGZAG_FEATURED = 5;
  * va Pho co Hoa Lu -- sau cai ten xuat hien trong hau het moi tuyen goi y
  * (`routeCollections`) va ca nam goi ban (`content/packages.ts`), tuc la
  * dung nhung diem khach thuc su se di chu khong phai chon ngau nhien.
- * Tam Chuc (cung signature) khong dua vao day vi thuoc Ha Nam, khong phai
- * Ninh Binh that (xem `outsideTourismCore` trong `content/destinations.ts`
+ * Tam Chuc (cung signature) khong dua vao day vi nam ngoai vung loi da voi
+ * (truoc thuoc Ha Nam, tu 2025 thuoc tinh Ninh Binh; xem `outsideTourismCore` trong `content/destinations.ts`
  * va muc W3 o HANDOFF.md) -- de trong o day de tranh nhan "diem noi bat
  * Ninh Binh" bi hieu nham.
  */

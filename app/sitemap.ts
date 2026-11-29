@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/ninh-binh"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/co-phuc"), changeFrequency: "monthly", priority: 0.6 },
     ...CAC_VUNG.filter((v) => v.trangThai !== "van-hanh").map((v) => ({
       url: absoluteUrl(v.lienKet),
       changeFrequency: "weekly" as const,

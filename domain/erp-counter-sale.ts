@@ -319,6 +319,8 @@ export type CounterSaleReceipt = {
   compReason: string | null;
   groupCode: string | null;
   travelCompany: { id: string; name: string; taxCode: string | null; address: string; invoiceEmail: string | null } | null;
+  /** VN-08: tiệm cổ phục của phiếu giảm cổ phục. */
+  coPhuc: { ten: string; ma: string; phanTram: number } | null;
 };
 
 function chuoiHoacNull(value: unknown) {
@@ -360,6 +362,12 @@ export function parseCounterSaleReceipt(value: unknown): CounterSaleReceipt | nu
     compInviterName: chuoiHoacNull(row.comp_inviter_name),
     compReason: chuoiHoacNull(row.comp_reason),
     groupCode: chuoiHoacNull(row.group_code),
+    coPhuc: (() => {
+      const cp = row.co_phuc;
+      if (!cp || typeof cp !== "object") return null;
+      const c = cp as Record<string, unknown>;
+      return typeof c.ma === "string" ? { ten: String(c.ten ?? ""), ma: c.ma, phanTram: Number(c.phan_tram ?? 0) } : null;
+    })(),
     travelCompany: (() => {
       const cty = row.travel_company;
       if (!cty || typeof cty !== "object") return null;

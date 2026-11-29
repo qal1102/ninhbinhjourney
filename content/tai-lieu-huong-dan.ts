@@ -175,6 +175,7 @@ export const DE_LAM_GI: Record<string, string> = {
   "lich-mua-vu": "Lễ hội Hoa Lư, lễ hội Tràng An tháng ba âm lịch, khai hội Bái Đính, mùa lúa chín và mùa hoa súng Tam Cốc: lịch tự đổi ngày âm ra dương, nhắc trước ngày nên chuẩn bị. Chiến dịch lên sớm, khỏi cảnh nước tới chân mới nhảy.",
 
   // A.7 Công cụ của giám đốc
+  "co-phuc": "Khách mặc cổ phục đi Tràng An, Bái Đính được giảm vé, tiệm thuê có thêm khách; giám đốc thấy tiệm nào mang khách tới, đã giảm bao nhiêu tiền.",
   "chin-vung": "Giám đốc biết khách cả nước đang khen chê gì ở chín vùng mà khỏi mở từng trang Google Maps, Tripadvisor.",
   "toan-vung": "Bốn cơ sở trên một màn: khách, tiền, sự cố, việc chờ quyết. Giám đốc khỏi gọi bốn cuộc điện thoại mỗi sáng.",
   "suc-chua-ca-vung": "Giờ này nơi nào sắp đầy, nơi nào còn thoáng; biết vậy thì mời khách sang nơi vắng thay vì để một bến quá tải.",
@@ -189,6 +190,7 @@ export const DE_LAM_GI: Record<string, string> = {
   "thong-bao": "Chuông chỉ kêu cho việc cần giám đốc quyết và sự cố đã chuyển cấp. Ít chuông, mà lần nào chuông kêu cũng đáng mở.",
 
   // B.1 Khám phá và lên kế hoạch
+  "web-co-phuc": "Khách biết thuê cổ phục ở đâu để được giảm vé, kiểm mã trước khi mua; tiệm tự đăng ký mà không phải gọi điện.",
   "web-cau-chuyen-viet-nam": "Khách mở web là thấy cả chín vùng, từ Hà Giang tới Phú Quốc, mỗi vùng có nguồn cho từng dữ kiện. Ninh Bình là nơi bán vé thật; tám vùng còn lại để khách tìm hiểu và để ERP theo dõi.",
   "web-hoi-nhanh": "Một người tư vấn trực cả ngày đêm, giá và luật đặt chỗ lấy đúng từ web. Câu hỏi lặp đi lặp lại thôi chiếm giờ nhân viên; khách muốn đặt thì AI điền sẵn đơn.",
   "web-ban-do": "Mười lăm điểm đến trên bản đồ núi đá nổi khối, khách thấy đường đi và mức đi bộ trước khi tới. Hiểu trước thì ít hỏi lại, ít lạc đường.",

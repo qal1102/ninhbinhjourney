@@ -16,6 +16,7 @@ import { LuuAnhVe } from "@/components/commerce/luu-anh-ve";
 import { VeLapLanh } from "@/components/commerce/ve-lap-lanh";
 import { ChuyenCuaBan } from "@/components/commerce/chuyen-cua-ban";
 import { chuanHoaMaMoi, giamMaMoi } from "@/domain/ma-moi";
+import { chuanHoaMaCoPhuc, goiNhanCoPhuc } from "@/domain/co-phuc";
 import { goiYChoNhom, loaiNhom, NHAN_NHOM, type SoNoiBat } from "@/domain/goi-y";
 import { DESTINATIONS } from "@/content/destinations";
 import { batNgoaiTuyen, luuVeTrenMay } from "@/lib/ve-luu-may";
@@ -242,6 +243,26 @@ export function CustomerBookingCheckout({
   // 125: mã mời của bạn bè giảm 10%; dịch vụ giá riêng (Bàn Trăng) không nhận.
   const [maMoi, setMaMoi] = useState(maMoiBanDau ?? "");
   const maMoiChuan = chuanHoaMaMoi(maMoi);
+  // VN-08: cùng ô nhận mã cổ phục CP-XXXXXX; máy chủ chỉ giảm phần vé Tràng An, Bái Đính.
+  const maCoPhucChuan = chuanHoaMaCoPhuc(maMoi);
+  const maUuDai = maMoiChuan ?? maCoPhucChuan;
+  const goiCoTrangAnBaiDinh = goiNhanCoPhuc(packageItem.siteIds);
+  const [coPhucTra, setCoPhucTra] = useState<{ ma: string; ten: string; phanTram: number } | { ma: string; sai: true } | null>(null);
+  useEffect(() => {
+    if (!maCoPhucChuan) return;
+    let bo = false;
+    void fetch(`/api/co-phuc?ma=${encodeURIComponent(maCoPhucChuan)}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j: { found?: boolean; ten?: string; phan_tram?: number }) => {
+        if (bo) return;
+        setCoPhucTra(j?.found && j.ten ? { ma: maCoPhucChuan, ten: j.ten, phanTram: Number(j.phan_tram ?? 0) } : { ma: maCoPhucChuan, sai: true });
+      })
+      .catch(() => {});
+    return () => {
+      bo = true;
+    };
+  }, [maCoPhucChuan]);
+  const coPhucHienTai = coPhucTra && coPhucTra.ma === maCoPhucChuan ? coPhucTra : null;
   const giaTreEm = packageItem.giaTreEmVnd ?? 0;
   const tamTinh = packageItem.demoPriceVnd * Math.max(0, adults) + giaTreEm * Math.max(0, children);
   const giamDuKien = maMoiChuan && !packageItem.giaRieng ? giamMaMoi(tamTinh) : 0;
@@ -588,8 +609,12 @@ export function CustomerBookingCheckout({
       setMessage(t("Mời bạn chọn một khung giờ trước khi giữ chỗ.", "Please pick a time before holding seats."));
       return;
     }
-    if (maMoi.trim() && !maMoiChuan) {
-      setMessage(t("Mã mời có dạng MOI- và 6 ký tự, ví dụ MOI-AB12CD. Không có mã thì để trống ô này.", "An invite code looks like MOI- and 6 characters, e.g. MOI-AB12CD. Leave the box empty if you have none."));
+    if (maMoi.trim() && !maUuDai) {
+      setMessage(t("Mã mời có dạng MOI-AB12CD, mã cổ phục có dạng CP-7K2Q9M. Không có mã thì để trống ô này.", "An invite code looks like MOI-AB12CD and an outfit code like CP-7K2Q9M. Leave the box empty if you have none."));
+      return;
+    }
+    if (maCoPhucChuan && !goiCoTrangAnBaiDinh) {
+      setMessage(t("Mã cổ phục chỉ giảm vé Tràng An, Bái Đính; gói này không có hai điểm ấy. Bạn xoá mã để đặt giá thường nhé.", "Outfit codes only take money off Tràng An and Bái Đính tickets, and this package has neither. Clear the code to book at the normal price."));
       return;
     }
     setPending("hold");
@@ -609,7 +634,7 @@ export function CustomerBookingCheckout({
           adults,
           children,
           slot_starts_at: selectedSlotStartsAt,
-          ...(maMoiChuan && !packageItem.giaRieng ? { ma_moi: maMoiChuan } : {}),
+          ...(maUuDai && !packageItem.giaRieng ? { ma_moi: maUuDai } : {}),
         }),
       });
       const payload = await responsePayload(response, lang) as HoldResult;
@@ -1058,7 +1083,7 @@ export function CustomerBookingCheckout({
           {packageItem.giaRieng ? null : (
             <div className="mt-6 max-w-xs" data-testid="o-ma-moi">
               <label className="block text-sm font-bold text-[#27362f]">
-                {t("Mã mời của bạn bè", "Friend’s invite code")} <span className="font-normal text-[#6b786f]">{t("(nếu có)", "(optional)")}</span>
+                {t("Mã mời hoặc mã cổ phục", "Invite or outfit code")} <span className="font-normal text-[#6b786f]">{t("(nếu có)", "(optional)")}</span>
                 <input
                   value={maMoi}
                   onChange={(event) => {
@@ -1075,7 +1100,15 @@ export function CustomerBookingCheckout({
               <span className="mt-1 block text-xs text-[#6b786f]">
                 {maMoiChuan
                   ? t(`Giảm 10%: bớt ${giamDuKien.toLocaleString("vi-VN")} đ.`, `10% off: ${giamDuKien.toLocaleString("vi-VN")} VND less.`)
-                  : t("Bạn bè đã đi gửi mã thì đơn này giảm 10%.", "A code from a friend who has been here takes 10% off.")}
+                  : maCoPhucChuan
+                    ? !goiCoTrangAnBaiDinh
+                      ? t("Mã cổ phục chỉ giảm vé Tràng An, Bái Đính; gói này không có hai điểm ấy.", "Outfit codes only cover Tràng An and Bái Đính; this package has neither.")
+                      : coPhucHienTai && "sai" in coPhucHienTai
+                        ? t("Mã cổ phục này chưa có trong chương trình, hoặc tiệm đang tạm dừng.", "This outfit code is not in the programme, or the shop is paused.")
+                        : coPhucHienTai
+                          ? t(`${coPhucHienTai.ten}: giảm ${coPhucHienTai.phanTram}% phần vé Tràng An, Bái Đính. Nhớ mặc cổ phục khi qua cổng.`, `${coPhucHienTai.ten}: ${coPhucHienTai.phanTram}% off the Tràng An and Bái Đính part. Wear the outfit at the gate.`)
+                          : t("Đang kiểm mã cổ phục…", "Checking the outfit code…")
+                    : t("Bạn bè đã đi gửi mã thì giảm 10%; thuê cổ phục ở tiệm tham gia thì tiệm đưa mã CP-.", "A friend’s code takes 10% off; outfit shops in the programme give a CP- code.")}
               </span>
             </div>
           )}
@@ -1159,7 +1192,7 @@ export function CustomerBookingCheckout({
             <div className="flex justify-between gap-4"><dt className="text-white/55">{t("Trẻ 1m–1m3", "Child 1–1.3 m")} × {children}</dt><dd>{giaTreEm ? `${giaTreEm.toLocaleString("vi-VN")} VND` : t("không tính tiền", "free")}</dd></div>
           ) : null}
           {giamThat > 0 ? (
-            <div className="flex justify-between gap-4" data-testid="dong-giam-ma-moi"><dt className="text-white/55">{t("Mã mời", "Invite code")}</dt><dd className="text-[#e7c78d]">−{giamThat.toLocaleString("vi-VN")} VND</dd></div>
+            <div className="flex justify-between gap-4" data-testid="dong-giam-ma-moi"><dt className="text-white/55">{maCoPhucChuan ? t("Giảm cổ phục", "Outfit discount") : t("Mã mời", "Invite code")}</dt><dd className="text-[#e7c78d]">−{giamThat.toLocaleString("vi-VN")} VND</dd></div>
           ) : null}
           <div className="flex justify-between gap-4 text-lg font-bold"><dt>{t("Tổng", "Total")}</dt><dd className="text-[#e7c78d]" data-testid="tong-tien-don">{tongTien.toLocaleString("vi-VN")} VND</dd></div>
         </dl>

@@ -107,6 +107,8 @@ function mapRepositoryError(error: unknown): CustomerBookingRepositoryError {
     ["CUSTOMER_LOOKUP_INPUT_INVALID", "INPUT_INVALID", "Mã đặt chỗ hoặc liên hệ gõ chưa đúng khuôn."],
     ["CUSTOMER_REFERRAL_CODE_INVALID", "INPUT_INVALID", "Mã mời này không có trong hệ thống. Bạn xem lại mã, hoặc xoá ô mã mời để đặt giá thường."],
     ["CUSTOMER_REFERRAL_NOT_APPLICABLE", "INPUT_INVALID", "Mã mời chỉ áp cho vé và gói tham quan, không áp cho dịch vụ này."],
+    ["CUSTOMER_COSTUME_CODE_INVALID", "INPUT_INVALID", "Mã cổ phục này không có, hoặc tiệm đang tạm dừng. Bạn xem lại mã, hoặc xoá ô mã để đặt giá thường."],
+    ["CUSTOMER_COSTUME_NOT_APPLICABLE", "INPUT_INVALID", "Mã cổ phục chỉ giảm vé Tràng An, Bái Đính; gói này không có hai điểm ấy."],
   ];
   for (const [needle, code, safeMessage] of mappings) {
     if (message.includes(needle)) {

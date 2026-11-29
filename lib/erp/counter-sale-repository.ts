@@ -160,6 +160,8 @@ export async function createCounterSale(input: {
   paymentReference: string | null;
   cashCountedConfirmed: boolean;
   requestKey: string;
+  /** VN-08: mã cổ phục; máy chủ kiểm tiệm và cơ sở, tự tính phần giảm. */
+  maCoPhuc?: string | null;
 }): Promise<CounterSaleReceipt> {
   const client = createAdminClient();
   const { data, error } = await client.rpc("erp_create_counter_sale", {
@@ -175,6 +177,7 @@ export async function createCounterSale(input: {
     p_payment_reference: input.paymentReference,
     p_cash_counted_confirmed: input.cashCountedConfirmed,
     p_request_key: input.requestKey,
+    ...(input.maCoPhuc ? { p_ma_co_phuc: input.maCoPhuc } : {}),
   });
   if (error) throw tuChoi(error);
   const receipt = parseCounterSaleReceipt(data);

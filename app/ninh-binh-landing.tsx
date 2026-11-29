@@ -2080,6 +2080,13 @@ export default function NinhBinhLanding({
         >
           {t.footerLookup}
         </a>
+        {/* VN-08: chương trình giảm vé cổ phục Tràng An, Bái Đính. */}
+        <a
+          href={`/co-phuc?lang=${lang}`}
+          className="mt-3 block text-sm font-semibold text-[#356957] underline decoration-[#356957]/40 underline-offset-4 transition hover:text-[#183F34]"
+        >
+          {lang === "en" ? "Wear a traditional outfit, pay less at Tràng An and Bái Đính" : "Mặc cổ phục, vé Tràng An và Bái Đính rẻ hơn"}
+        </a>
       </footer>
 
       {/*

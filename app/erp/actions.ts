@@ -1,5 +1,6 @@
 "use server";
 
+import { chuanHoaMaCoPhuc } from "@/domain/co-phuc";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { DEMO_TICKETS_DISABLED_MESSAGE, resolveDemoTicketsEnabled } from "@/domain/erp-demo-tickets";
 import { canModerateReviews, MODERATION_COPY } from "@/domain/visit-review-moderation";
@@ -1075,6 +1076,8 @@ export async function createCounterSaleAction(input: {
   paymentReference?: string | null;
   cashCountedConfirmed: boolean;
   requestKey: string;
+  /** VN-08: mã cổ phục, chỉ Tràng An, Bái Đính; máy chủ tự kiểm và tính. */
+  maCoPhuc?: string | null;
 }): Promise<CounterSaleActionResult> {
   const user = await getCurrentErpUser();
   if (!user) return { ok: false, message: "Phiên đăng nhập đã hết hạn." };
@@ -1098,6 +1101,7 @@ export async function createCounterSaleAction(input: {
       paymentReference: input.paymentReference ? String(input.paymentReference) : null,
       cashCountedConfirmed: true,
       requestKey: String(input.requestKey ?? ""),
+      maCoPhuc: chuanHoaMaCoPhuc(input.maCoPhuc),
     });
     revalidatePath(`/erp/${input.siteId}/ve-dat-cho`);
     return { ok: true, receipt, message: `Đã lưu phiếu ${receipt.saleCode}. Mời bạn đưa vé cho khách.` };

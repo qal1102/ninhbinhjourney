@@ -14,6 +14,7 @@ import {
   voidCounterSaleAction,
 } from "@/app/erp/actions";
 import { capVeMoiAction } from "@/app/erp/ve-doan-actions";
+import { chuanHoaMaCoPhuc, giamCoPhucQuay, siteNhanCoPhuc } from "@/domain/co-phuc";
 import { DuaVeChoKhach } from "./dua-ve-cho-khach";
 import { BanVeDoan } from "./ban-ve-doan";
 import { DoiVoucherQuay, GanSoKhachQuay } from "./khach-than-thiet-quay";
@@ -222,7 +223,7 @@ export function ReceiptSheet({ id, site, receipt }: { id: string; site: ErpSite;
               <dd>{formatVnd(receipt.totalVnd + receipt.discountVnd)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt>{receipt.saleKind === "comp" ? "Vé mời" : `Ưu đãi công ty ${receipt.discountPercent}%`}</dt>
+              <dt>{receipt.saleKind === "comp" ? "Vé mời" : receipt.coPhuc ? `Giảm cổ phục ${receipt.discountPercent}% · ${receipt.coPhuc.ten}` : `Ưu đãi công ty ${receipt.discountPercent}%`}</dt>
               <dd>−{formatVnd(receipt.discountVnd)}</dd>
             </div>
           </>
@@ -307,6 +308,9 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
   const [cashText, setCashText] = useState("");
   const [confirmed, setConfirmed] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"cash" | "qr-transfer">("cash");
+  // VN-08: khách mặc cổ phục, đưa mã của tiệm đã duyệt (chỉ Tràng An, Bái Đính).
+  const [maCoPhuc, setMaCoPhuc] = useState("");
+  const [coPhuc, setCoPhuc] = useState<{ ma: string; ten: string; phanTram: number } | "sai" | "dang" | null>(null);
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [receipt, setReceipt] = useState<CounterSaleReceipt | null>(null);
   const [voiding, setVoiding] = useState<string | null>(null);
@@ -322,8 +326,14 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
   const prices = useMemo(() => (workspace?.available ? workspace.prices : []), [workspace]);
   const cart = useMemo(() => computeCounterCart({ adults, children, prices }), [adults, children, prices]);
   const cash = Number(cashText.replace(/[^0-9]/g, "")) || 0;
-  const change = counterChange(cash, cart.totalVnd);
-  const readiness = counterSaleReadiness({ cart, cashReceivedVnd: cash, cashCountedConfirmed: confirmed, paymentMethod });
+  const nhanCoPhuc = siteNhanCoPhuc(site.id);
+  const coPhucDung = loai === "le" && nhanCoPhuc && coPhuc && typeof coPhuc === "object" && chuanHoaMaCoPhuc(maCoPhuc) === coPhuc.ma ? coPhuc : null;
+  const giamCoPhuc = coPhucDung ? giamCoPhucQuay(cart.totalVnd, coPhucDung.phanTram) : 0;
+  // Tiền phải thu của phiếu lẻ; máy chủ tự tính lại từ bảng giá và mã.
+  const tongThu = cart.totalVnd - giamCoPhuc;
+  const cartThu = useMemo(() => ({ ...cart, totalVnd: tongThu }), [cart, tongThu]);
+  const change = counterChange(cash, tongThu);
+  const readiness = counterSaleReadiness({ cart: cartThu, cashReceivedVnd: cash, cashCountedConfirmed: confirmed, paymentMethod });
   // Khách quét QR (12/10/2026): mã đang chờ khách quét, và đường dẫn vé của
   // phiếu đang mở để gửi sang điện thoại khách.
   const [maCho, setMaCho] = useState<{ url: string; manKhachUrl: string; expiresAt: number; key: string; totalVnd: number } | null>(null);
@@ -435,6 +445,8 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
     setChildren(0);
     setCashText("");
     setConfirmed(false);
+    setMaCoPhuc("");
+    setCoPhuc(null);
     requestKey.current = khoaMoi();
     setReference(counterPaymentReference(requestKey.current));
   }
@@ -450,10 +462,11 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
         adults: cart.lines.find((l) => l.product === "adult")?.quantity ?? 0,
         children: cart.lines.find((l) => l.product === "child")?.quantity ?? 0,
         paymentMethod,
-        cashReceivedVnd: paymentMethod === "qr-transfer" ? cart.totalVnd : cash,
+        cashReceivedVnd: paymentMethod === "qr-transfer" ? tongThu : cash,
         paymentReference: paymentMethod === "qr-transfer" ? reference : null,
         cashCountedConfirmed: confirmed,
         requestKey: requestKey.current,
+        maCoPhuc: coPhucDung?.ma ?? null,
       }).catch(() => ({
         ok: false as const,
         message: "Mất mạng, chưa biết phiếu đã lưu chưa. Giữ nguyên số vé và bấm bán lại: nếu phiếu đã lưu, hệ thống trả đúng phiếu ấy, không tính hai lần.",
@@ -596,7 +609,12 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
 
             <div className="rounded-xl bg-[#183f34] p-4 text-white">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/70">Tổng tiền</p>
-              <p className="mt-1 text-4xl font-black tabular-nums">{formatVnd(cart.totalVnd)}</p>
+              <p className="mt-1 text-4xl font-black tabular-nums">{formatVnd(tongThu)}</p>
+              {giamCoPhuc > 0 && coPhucDung ? (
+                <p className="mt-1 text-sm font-bold text-[#e7c78d]" data-giam-co-phuc>
+                  Đã trừ cổ phục {coPhucDung.phanTram}%: −{formatVnd(giamCoPhuc)} (tạm tính {formatVnd(cart.totalVnd)})
+                </p>
+              ) : null}
               <p className="mt-1 text-xs text-white/70">
                 {cart.partySize} khách · giá lấy từ bảng giá quầy hôm nay
                 {userRole === "director" ? (
@@ -655,6 +673,52 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
               </div>
             ) : (
             <>
+            {nhanCoPhuc ? (
+              <div className="rounded-xl border border-[#ccd8d1] bg-white p-4" data-testid="ma-co-phuc-quay">
+                <p className="text-sm font-black text-[#20342c]">Khách mặc cổ phục?</p>
+                <p className="mt-0.5 text-xs text-[#6e7b75]">Nhìn khách đang mặc cổ phục rồi mới nhập mã tiệm đưa. Mã chỉ áp cho vé lẻ ở đây.</p>
+                <div className="mt-2 flex gap-2">
+                  <input
+                    value={maCoPhuc}
+                    onChange={(e) => {
+                      setMaCoPhuc(e.target.value.toUpperCase());
+                      setCoPhuc(null);
+                      setConfirmed(false);
+                    }}
+                    placeholder="CP-7K2Q9M"
+                    aria-label="Mã cổ phục"
+                    autoComplete="off"
+                    spellCheck={false}
+                    maxLength={10}
+                    className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ccd8d1] px-3 font-mono text-base font-black uppercase tracking-wider text-[#183f34]"
+                  />
+                  <button
+                    type="button"
+                    disabled={!maCoPhuc.trim() || coPhuc === "dang"}
+                    onClick={async () => {
+                      const ma = chuanHoaMaCoPhuc(maCoPhuc);
+                      if (!ma) return setCoPhuc("sai");
+                      setCoPhuc("dang");
+                      const r = await fetch(`/api/co-phuc?ma=${encodeURIComponent(ma)}`, { cache: "no-store" }).catch(() => null);
+                      const j = (await r?.json().catch(() => null)) as { found?: boolean; ten?: string; phan_tram?: number } | null;
+                      setCoPhuc(j?.found && j.ten ? { ma, ten: j.ten, phanTram: Number(j.phan_tram ?? 0) } : "sai");
+                      setConfirmed(false);
+                      if (j?.found) setPaymentMethod("cash");
+                    }}
+                    className="min-h-11 rounded-xl bg-[#eef3f0] px-4 text-sm font-black text-[#35594b] disabled:opacity-50"
+                  >
+                    {coPhuc === "dang" ? "Đang kiểm…" : "Áp mã"}
+                  </button>
+                </div>
+                <p role="status" className="mt-2 min-h-5 text-sm font-bold">
+                  {coPhuc === "sai" ? (
+                    <span className="text-[#8b3d31]">Mã không có hoặc tiệm đang tạm dừng. Bán giá thường.</span>
+                  ) : coPhucDung ? (
+                    <span className="text-[#2d735b]">{coPhucDung.ten}: giảm {coPhucDung.phanTram}%.</span>
+                  ) : null}
+                </p>
+              </div>
+            ) : null}
             <div role="radiogroup" aria-label="Cách khách trả tiền" className="grid grid-cols-2 gap-2">
               {(["cash", "qr-transfer"] as const).map((pt) => (
                 <button
@@ -663,6 +727,8 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
                   role="radio"
                   aria-checked={paymentMethod === pt}
                   onClick={() => doiSo(() => setPaymentMethod(pt))}
+                  disabled={pt === "qr-transfer" && giamCoPhuc > 0}
+                  title={pt === "qr-transfer" && giamCoPhuc > 0 ? "Phiếu có mã cổ phục thu tại quầy bằng tiền mặt" : undefined}
                   className={`min-h-11 rounded-xl border text-sm font-black ${
                     paymentMethod === pt ? "border-[#183f34] bg-[#183f34] text-white" : "border-[#ccd8d1] bg-white text-[#42574e]"
                   }`}
@@ -690,14 +756,14 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
                   className="mt-2 flex flex-wrap gap-2"
                   {...chi("tien", "Bấm \"Đủ tiền\", hoặc gõ số tiền khách đưa vào ô ngay trên.")}
                 >
-                  {counterCashSuggestions(cart.totalVnd).map((goiY) => (
+                  {counterCashSuggestions(tongThu).map((goiY) => (
                     <button
                       key={goiY}
                       type="button"
                       onClick={() => doiSo(() => setCashText(String(goiY)))}
                       className="min-h-11 rounded-lg bg-[#eef3f0] px-3 text-sm font-black text-[#35594b]"
                     >
-                      {goiY === cart.totalVnd ? "Đủ tiền" : formatVnd(goiY)}
+                      {goiY === tongThu ? "Đủ tiền" : formatVnd(goiY)}
                     </button>
                   ))}
                 </div>
@@ -705,7 +771,7 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
                   {cash === 0
                     ? "Chưa nhập tiền khách đưa"
                     : change === null
-                      ? `Còn thiếu ${formatVnd(cart.totalVnd - cash)}`
+                      ? `Còn thiếu ${formatVnd(tongThu - cash)}`
                       : `Tiền thối lại: ${formatVnd(change)}`}
                 </p>
               </div>
@@ -769,8 +835,8 @@ export function CounterSalePanel({ site, userId, userRole, workspace, dienSanDoa
               <span>
                 <strong>
                   {cash > 0 && change !== null
-                      ? `Tôi đã đếm đủ ${formatVnd(cash)} khách đưa, thối lại ${formatVnd(change)}, và bỏ ${formatVnd(cart.totalVnd)} vào quỹ.`
-                      : `Tôi đã đếm đủ tiền khách đưa và bỏ ${formatVnd(cart.totalVnd)} vào quỹ.`}
+                      ? `Tôi đã đếm đủ ${formatVnd(cash)} khách đưa, thối lại ${formatVnd(change)}, và bỏ ${formatVnd(tongThu)} vào quỹ.`
+                      : `Tôi đã đếm đủ tiền khách đưa và bỏ ${formatVnd(tongThu)} vào quỹ.`}
                 </strong>{" "}
                 Nếu sai lệch, tôi chịu trách nhiệm. Phiếu ghi tên người bán và giờ bán.
               </span>

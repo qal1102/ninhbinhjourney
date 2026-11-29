@@ -73,6 +73,20 @@ export const BAN_DO_CHUC_NANG: readonly NhomChucNang[] = [
         ],
       },
       {
+        id: "co-phuc",
+        ten: "Tiệm cổ phục: duyệt và cấp mã giảm vé",
+        moTa: "Tiệm thuê cổ phục gửi đơn ở trang /co-phuc; giám đốc duyệt, đặt phần trăm 5–30%, tiệm nhận mã CP- đưa khách. Quầy Tràng An, Bái Đính và trang đặt vé nhận mã.",
+        vai: "director",
+        duongDan: "/erp/co-phuc",
+        diem: "co-phuc",
+        moi: "29/11",
+        cacViec: [
+          "Mở trang /co-phuc ở thẻ khác, gửi thử đơn của một tiệm (số điện thoại bất kỳ 10 số).",
+          "Quay lại đây: tiệm nằm ở nhóm Chờ duyệt. Chọn phần trăm rồi bấm \"Duyệt và cấp mã\": tiệm có mã CP-.",
+          "Ở quầy Tràng An (Vé & đặt chỗ, vé lẻ), gõ mã vào ô \"Khách mặc cổ phục?\", bấm Áp mã: tổng tiền trừ phần giảm; bán xong, thẻ tiệm đếm thêm một phiếu.",
+        ],
+      },
+      {
         id: "cong-ty-lu-hanh",
         ten: "Công ty lữ hành: số đoàn, ưu đãi, lịch sử",
         moTa: "Mỗi công ty lữ hành một thẻ: năm nay mấy đoàn, bao nhiêu khách, bao nhiêu tiền, đang hưởng ưu đãi mấy phần trăm. Từ 5 đoàn 5%, từ 10 đoàn 8%, từ 20 đoàn 10%; giám đốc đặt được mức riêng.",
@@ -1374,6 +1388,18 @@ export const CHUC_NANG_WEB: readonly ChucNangWeb[] = [
     moTa: "Đường cong độ nở trong buổi sáng, chấm là giờ lúc này ở Ninh Bình; bông hoa nét mảnh xoè hay khép theo giờ.",
     duongDan: "/seasonal/hoa-sung",
     cacViec: ["Mở trang, kéo tới \"Hoa chỉ mở buổi sáng\": chấm trên đường cong là giờ lúc này.", "Kéo thanh giờ từ 05:00 tới 12:00 để xem hoa xoè rồi khép."],
+  },
+  {
+    id: "web-co-phuc",
+    nhom: "dat-ve",
+    ten: "Mặc cổ phục, vé Tràng An và Bái Đính rẻ hơn",
+    moTa: "Khách thuê cổ phục ở tiệm đã duyệt, nhận mã CP- của tiệm, mua vé ở quầy hay trên web đều được giảm. Tiệm đăng ký ngay trên trang.",
+    duongDan: "/co-phuc",
+    cacViec: [
+      "Đọc ba bước, gõ thử một mã ở ô \"Kiểm mã tiệm đưa\" (mã đã duyệt ở ERP mới hiện tên tiệm).",
+      "Ở trang đặt vé gói có Tràng An, gõ mã vào ô \"Mã mời hoặc mã cổ phục\": dòng dưới ô báo tên tiệm và phần trăm, giữ chỗ xong tổng tiền đã trừ.",
+    ],
+    moi: "29/11",
   },
   {
     id: "web-ke-mua",

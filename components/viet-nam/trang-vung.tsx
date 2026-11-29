@@ -4,9 +4,9 @@ import { CAC_VUNG, trongMua, type Nguon, type Vung } from "@/content/viet-nam";
 import { GHI_CONG_ANH } from "@/content/viet-nam/ghi-cong-anh";
 import type { NgonNgu } from "@/lib/ngon-ngu";
 import { DauTrangVietNam } from "./dau-trang";
-import { HoaTiet } from "./hoa-tiet";
 import { dongMua, lienKetTheoNgonNgu, viDo } from "./chu";
 import { KhachNoiGi } from "./khach-noi-gi";
+import { DiemVaDanhGia } from "./diem-va-danh-gia";
 import type { TomTatTrangVung } from "@/lib/danh-gia-ngoai/tom-tat";
 
 const THANG_NGAN = { vi: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
@@ -36,34 +36,6 @@ function DongNguon({ ds, lang }: { ds: readonly Nguon[]; lang: NgonNgu }) {
           </a>
         </span>
       ))}
-    </p>
-  );
-}
-
-/** Điểm Google, Tripadvisor của một nơi, có liên kết về trang của nơi ấy. */
-function DiemDanhGia({ t, lang, mauNhan }: { t?: TomTatTrangVung["theoDiem"][string]; lang: NgonNgu; mauNhan: string }) {
-  if (!t) return null;
-  const ds = (["google", "tripadvisor"] as const).flatMap((n) => {
-    const x = t.tongQuan[n];
-    return x ? [{ n, ...x }] : [];
-  });
-  if (!ds.length) return null;
-  const so = (n: number, le: number) => n.toLocaleString(lang === "en" ? "en-GB" : "vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le });
-  return (
-    <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-      {ds.map((x) => {
-        const chu = (
-          <>
-            <span className="font-semibold" style={{ color: mauNhan }}>{so(x.diem, 1)}</span> {x.n === "google" ? "Google" : "Tripadvisor"}{" "}
-            <span className="opacity-60">({so(x.soDanhGia, 0)})</span>
-          </>
-        );
-        return x.lienKet ? (
-          <a key={x.n} href={x.lienKet} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">{chu}</a>
-        ) : (
-          <span key={x.n}>{chu}</span>
-        );
-      })}
     </p>
   );
 }
@@ -101,7 +73,7 @@ export function TrangVung({ v, lang, thang, danhGia }: { v: Vung; lang: NgonNgu;
           </div>
         </section>
 
-        <section className="relative px-5 pb-16 pt-10 sm:px-10 lg:grid lg:grid-cols-[1fr_16rem] lg:gap-16 lg:px-16">
+        <section className="relative px-5 pb-16 pt-10 sm:px-10 lg:px-16">
           <div>
             <p className="max-w-[60ch] text-lg leading-relaxed sm:text-xl">{v.cauChuyen[lang]}</p>
             <DongNguon ds={v.nguon} lang={lang} />
@@ -110,28 +82,11 @@ export function TrangVung({ v, lang, thang, danhGia }: { v: Vung; lang: NgonNgu;
               {mua.chu}
             </p>
           </div>
-          <span aria-hidden="true" className="mt-10 block h-40 w-40 lg:mt-0 lg:h-64 lg:w-64" style={{ color: m.nhan }}>
-            <HoaTiet kieu={v.banSac.hoaTiet} className="h-full w-full" />
-          </span>
         </section>
 
         <section className="px-5 pb-20 sm:px-10 lg:px-16" aria-labelledby="noi-nen-ghe">
           <h2 id="noi-nen-ghe" className="vn-nhan-nho" style={{ color: m.nhan }}>{CHU.noiNenGhe[lang]}</h2>
-          <ol className={`mt-8 grid gap-12 sm:grid-cols-2 ${v.diemHot.length === 4 ? "lg:grid-cols-4 lg:gap-8" : "lg:grid-cols-3"}`}>
-            {v.diemHot.map((d) => (
-              <li key={d.slug} id={d.slug}>
-                {d.anh ? (
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <Image src={d.anh} alt={d.ten[lang]} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
-                  </div>
-                ) : null}
-                <h3 className="mt-4 font-display text-3xl leading-tight">{d.ten[lang]}</h3>
-                <p className="mt-2 max-w-[48ch] leading-relaxed opacity-85">{d.mot[lang]}</p>
-                <DiemDanhGia t={danhGia?.theoDiem[d.slug]} lang={lang} mauNhan={m.nhan} />
-                <DongNguon ds={d.nguon} lang={lang} />
-              </li>
-            ))}
-          </ol>
+          <DiemVaDanhGia v={v} cacDiem={v.diemHot} theoDiem={danhGia?.theoDiem ?? {}} lang={lang} capNhat={danhGia?.capNhat ?? null} hienNguon />
         </section>
 
         <section className="px-5 pb-20 sm:px-10 lg:px-16" aria-labelledby="mua-trong-nam">

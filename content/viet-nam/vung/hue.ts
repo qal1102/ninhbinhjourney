@@ -17,7 +17,6 @@ export const HUE: Vung = {
   lienKet: "/vung/hue",
   banSac: {
     mau: { nen: "#3b2149", chu: "#f3ebf5", nhan: "#d8b25a", phu: "#b59ac7" },
-    hoaTiet: "song-cua",
     chuDan: { vi: "Kinh thành cũ bên dòng sông Hương", en: "The old imperial city on the Perfume River" },
   },
   cauChuyen: {

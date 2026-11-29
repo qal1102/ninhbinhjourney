@@ -6,7 +6,7 @@ import { maplibregl } from "@/lib/map/maplibre";
 import { CHU_MAPLIBRE, GHI_CONG_BAN_DO, kieuBanDoThuongHieu } from "@/lib/map/brand-style";
 import { useReducedMotion } from "@/components/shared/use-reduced-motion";
 import type { Vung } from "@/content/viet-nam";
-import { HOANG_SA, TEN_QUAN_DAO, TRUONG_SA } from "./ban-do-chu-s";
+import { HOANG_SA, TEN_QUAN_DAO, TRUONG_SA } from "./quan-dao";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -79,11 +79,21 @@ type Props = {
   zoomVung?: number;
   className?: string;
   mauNhan?: string;
+  /** Hiện tên cả chín vùng (màn mở đầu), không chỉ vùng đang xem. */
+  hienTen?: boolean;
+  /** Khoảng chừa quanh khung cả nước, để chữ đè lên bản đồ không che đất liền. */
+  chua?: () => { top: number; bottom: number; left: number; right: number };
 };
+
+/** Khung cả nước, gồm Hoàng Sa, Trường Sa và Phú Quốc. */
+const KHUNG_CA_NUOC: [[number, number], [number, number]] = [[102.1, 8.0], [117.2, 23.4]];
+
+/** Tên đặt bên trái chấm, để khỏi đè chấm Hạ Long (Hà Nội) và các chấm Hoàng Sa (Hội An – Đà Nẵng). */
+const TEN_BEN_TRAI = new Set(["ha-noi", "hoi-an-da-nang"]);
 
 const TAM_CA_NUOC: [number, number] = [108.6, 15.6];
 
-export default function BanDoVietNam({ vung, lang, dangXem, onChon, zoomVung = 6.4, className, mauNhan = "#d6a64b" }: Props) {
+export default function BanDoVietNam({ vung, lang, dangXem, onChon, zoomVung = 6.4, className, mauNhan = "#d6a64b", hienTen = false, chua }: Props) {
   const khung = useRef<HTMLDivElement>(null);
   const banDo = useRef<MapLibreMap | null>(null);
   const ghim = useRef<Marker[]>([]);
@@ -91,9 +101,11 @@ export default function BanDoVietNam({ vung, lang, dangXem, onChon, zoomVung = 6
   const giam = useReducedMotion();
   const [hong, setHong] = useState(false);
 
+  const chuaRef = useRef(chua);
   useEffect(() => {
     chonRef.current = onChon;
-  }, [onChon]);
+    chuaRef.current = chua;
+  }, [onChon, chua]);
 
   useEffect(() => {
     const el = khung.current;
@@ -114,6 +126,7 @@ export default function BanDoVietNam({ vung, lang, dangXem, onChon, zoomVung = 6
       pitchWithRotate: false,
     });
     banDo.current = map;
+    if (chuaRef.current) map.fitBounds(KHUNG_CA_NUOC, { padding: chuaRef.current(), animate: false });
     map.on("error", () => setHong(true));
     map.on("load", () => {
       const { diem, ten } = diemQuanDao(lang);
@@ -134,9 +147,11 @@ export default function BanDoVietNam({ vung, lang, dangXem, onChon, zoomVung = 6
       nut.className = "vn-ghim";
       nut.setAttribute("aria-label", v.ten[lang]);
       nut.dataset.vung = v.slug;
+      const trai = TEN_BEN_TRAI.has(v.slug);
+      if (trai) nut.dataset.ben = "trai";
       nut.innerHTML = `<span class="vn-ghim-cham"></span><span class="vn-ghim-ten">${v.ten[lang]}</span>`;
       nut.addEventListener("click", () => chonRef.current(i));
-      return new maplibregl.Marker({ element: nut, anchor: "left", offset: [-7, 0] }).setLngLat([v.toaDo[1], v.toaDo[0]]).addTo(map);
+      return new maplibregl.Marker({ element: nut, anchor: trai ? "right" : "left", offset: [trai ? 7 : -7, 0] }).setLngLat([v.toaDo[1], v.toaDo[0]]).addTo(map);
     });
     return () => {
       ghim.current.forEach((g) => g.remove());
@@ -149,6 +164,10 @@ export default function BanDoVietNam({ vung, lang, dangXem, onChon, zoomVung = 6
     const map = banDo.current;
     if (!map) return;
     ghim.current.forEach((g, i) => g.getElement().toggleAttribute("data-dang", i === dangXem));
+    if (dangXem < 0 && chuaRef.current) {
+      map.fitBounds(KHUNG_CA_NUOC, { padding: chuaRef.current(), animate: !giam, duration: 1200 });
+      return;
+    }
     const dich = dangXem >= 0 ? { center: [vung[dangXem].toaDo[1], vung[dangXem].toaDo[0]] as [number, number], zoom: zoomVung } : { center: TAM_CA_NUOC, zoom: 4.3 };
     if (giam) map.jumpTo(dich);
     else map.flyTo({ ...dich, duration: 1600, essential: false });
@@ -157,7 +176,7 @@ export default function BanDoVietNam({ vung, lang, dangXem, onChon, zoomVung = 6
   return (
     <div className={`relative ${className ?? ""}`}>
       {/* Không dùng `absolute inset-0`: lớp `maplibregl-map` của thư viện đặt lại `position: relative`, khung sẽ cao 0. */}
-      <div ref={khung} className="h-full w-full" data-brand-map data-ban-do-viet-nam />
+      <div ref={khung} className="h-full w-full" data-brand-map data-ban-do-viet-nam data-hien-ten={hienTen ? "true" : undefined} />
       {hong ? (
         <p className="absolute inset-x-4 bottom-10 rounded bg-black/60 px-3 py-2 text-sm text-white">
           {lang === "en" ? "The map did not load. The regions are still listed beside it." : "Bản đồ chưa tải được. Các vùng vẫn có trong danh sách bên cạnh."}

@@ -33,7 +33,6 @@ export const HA_NOI: Vung = {
   lienKet: "/vung/ha-noi",
   banSac: {
     mau: { nen: "#5a1414", chu: "#f6ead2", nhan: "#e2b04f", phu: "#8fae86" },
-    hoaTiet: "duong-tau",
     chuDan: { vi: "Nghìn năm kinh kỳ, sáng nào cũng đông", en: "A thousand-year capital, busy every morning" },
   },
   cauChuyen: {

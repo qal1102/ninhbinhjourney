@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Vung } from "@/content/viet-nam";
 import type { NgonNgu } from "@/lib/ngon-ngu";
-import { HoaTiet } from "./hoa-tiet";
-import { DaiDanhGia } from "./dai-danh-gia";
+import { DiemVaDanhGia } from "./diem-va-danh-gia";
 import type { TomTatVung } from "@/lib/danh-gia-ngoai/tom-tat";
-import { dongMua, lienKetTheoNgonNgu, nutChinh, viDo } from "./chu";
+import { diemTrenTrangChu, dongMua, lienKetTheoNgonNgu, nutChinh, viDo } from "./chu";
 
 /**
  * Một chương vùng trên trang chủ. Nền chương trong suốt: màu nền do khung
@@ -31,6 +30,7 @@ export function ChuongVung({ v, i, tong, lang, thang, danhGia }: { v: Vung; i: n
           priority={i === 0}
           loading={i === 0 ? undefined : "lazy"}
           sizes="(min-width: 1024px) 60vw, 100vw"
+          quality={85}
           className="object-cover"
           style={{ objectPosition: v.anhChinh.viTri ?? "center" }}
         />
@@ -51,12 +51,7 @@ export function ChuongVung({ v, i, tong, lang, thang, danhGia }: { v: Vung; i: n
         </div>
       </div>
 
-      {/* Điện thoại: chừa mép phải cho dải chữ S dẫn đường. */}
-      <div className="relative pb-24 pl-5 pr-16 pt-6 sm:px-10 lg:px-14">
-        <span aria-hidden="true" className="pointer-events-none absolute -top-16 right-3 h-28 w-28 sm:right-8 sm:h-40 sm:w-40 lg:-top-24 lg:h-48 lg:w-48" style={{ color: v.banSac.mau.nhan }}>
-          <HoaTiet kieu={v.banSac.hoaTiet} className="h-full w-full" />
-        </span>
-        <span aria-hidden="true" className="block h-6 sm:h-10" />
+      <div className="relative px-5 pb-24 pt-8 sm:px-10 lg:px-14">
         <p className="vn-chu-dan" style={{ color: v.banSac.mau.nhan }}>
           {v.banSac.chuDan[lang]}
         </p>
@@ -66,22 +61,7 @@ export function ChuongVung({ v, i, tong, lang, thang, danhGia }: { v: Vung; i: n
           {mua.chu}
         </p>
 
-        {/* Hàng vuốt ngang trên điện thoại: cho bàn phím chạm tới để cuộn được. */}
-        <ul tabIndex={0} className="vn-diem-hot mt-9 focus-visible:outline-2 focus-visible:outline-offset-4" aria-label={lang === "en" ? `Where to go in ${v.ten.en}` : `Nơi nên ghé ở ${v.ten.vi}`}>
-          {v.diemHot.slice(0, 3).map((d) => (
-            <li key={d.slug} className="vn-diem">
-              {d.anh ? (
-                <div className="relative aspect-[3/4] overflow-hidden">
-                  <Image src={d.anh} alt={d.ten[lang]} fill loading="lazy" sizes="(min-width: 1024px) 18vw, 62vw" className="object-cover transition-transform duration-700 motion-reduce:transition-none hover:scale-[1.03]" />
-                </div>
-              ) : null}
-              <p className="mt-3 font-semibold leading-snug">{d.ten[lang]}</p>
-              <p className="mt-1 text-sm leading-snug opacity-75">{d.mot[lang]}</p>
-            </li>
-          ))}
-        </ul>
-
-        {danhGia ? <DaiDanhGia t={danhGia} lang={lang} mauNhan={v.banSac.mau.nhan} /> : null}
+        <DiemVaDanhGia v={v} cacDiem={diemTrenTrangChu(v)} theoDiem={danhGia?.theoDiem ?? {}} lang={lang} capNhat={danhGia?.capNhat ?? null} />
 
         <Link
           href={lienKetTheoNgonNgu(v.lienKet, lang)}

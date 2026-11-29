@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CHU_DE, CHU_DE_CAU } from "@/domain/danh-gia-ngoai";
 import type { TomTatTrangVung } from "@/lib/danh-gia-ngoai/tom-tat";
 import type { NgonNgu } from "@/lib/ngon-ngu";
-import { LoiKhach } from "./loi-khach";
+import { MotLoi } from "./diem-va-danh-gia";
 
 /**
  * "Khách đang nói gì" ở trang vùng (kế hoạch VN mục 7.3): điểm chung, hai cột
@@ -31,7 +31,7 @@ export function KhachNoiGi({ t, lang, mauNhan }: { t: TomTatTrangVung; lang: Ngo
                   {tot ? chuDe.khen : chuDe.che} {lang === "en" ? "mentions" : "lượt nhắc"}
                 </span>
               </p>
-              {bangChung ? <LoiKhach loi={bangChung} lang={lang} className="mt-2 opacity-90" /> : null}
+              {bangChung ? <div className="mt-3"><MotLoi loi={bangChung} lang={lang} mauNhan={mauNhan} /></div> : null}
             </li>
           ))}
         </ul>
@@ -77,10 +77,10 @@ export function KhachNoiGi({ t, lang, mauNhan }: { t: TomTatTrangVung; lang: Ngo
           ))}
         </div>
         {loi.length ? (
-          <ul className="mt-6 columns-1 gap-10 sm:columns-2 lg:columns-3">
+          <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:columns-3">
             {loi.map((l) => (
-              <li key={l.id} className="mb-8 break-inside-avoid">
-                <LoiKhach loi={l} lang={lang} />
+              <li key={l.id} className="mb-4 break-inside-avoid">
+                <MotLoi loi={l} lang={lang} mauNhan={mauNhan} />
               </li>
             ))}
           </ul>

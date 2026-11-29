@@ -43,21 +43,9 @@ export type LuongKhach = {
   nguon: Nguon;
 };
 
-export type HoaTiet =
-  | "deo"
-  | "duong-tau"
-  | "nui-nuoc"
-  | "thuyen-hang"
-  | "song-cua"
-  | "den-long"
-  | "suong-hoa"
-  | "dong-den"
-  | "hoang-hon";
-
 export type BanSac = {
   /** Mã hex; `chu` trên `nen` phải đạt tương phản AA (≥ 4,5). */
   mau: { nen: string; chu: string; nhan: string; phu: string };
-  hoaTiet: HoaTiet;
   /** Câu dẫn chương, ≤ 12 chữ. */
   chuDan: Chu;
 };

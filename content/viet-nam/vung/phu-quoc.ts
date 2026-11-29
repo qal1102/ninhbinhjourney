@@ -24,7 +24,6 @@ export const PHU_QUOC: Vung = {
   lienKet: "/vung/phu-quoc",
   banSac: {
     mau: { nen: "#0b2d4a", chu: "#eef6fb", nhan: "#f29b52", phu: "#5fb3d9" },
-    hoaTiet: "hoang-hon",
     chuDan: { vi: "Cát trắng, nước mắm, mặt trời lặn xuống biển", en: "White sand, fish sauce, the sun sinking into the sea" },
   },
   cauChuyen: {

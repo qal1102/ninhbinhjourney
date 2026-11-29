@@ -23,7 +23,6 @@ export const TP_HCM: Vung = {
   lienKet: "/vung/tp-hcm",
   banSac: {
     mau: { nen: "#1f1f24", chu: "#f2f0ec", nhan: "#f08a3c", phu: "#9aa0a8" },
-    hoaTiet: "dong-den",
     chuDan: { vi: "Phố đông, xe đông, đêm vẫn sáng đèn", en: "Busy streets, endless traffic, lights all night" },
   },
   cauChuyen: {

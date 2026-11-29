@@ -1,6 +1,8 @@
 import {
   chonLoi,
   daCu,
+  demTheoChuDe,
+  diemGop,
   lienKetTheoTongQuan,
   loiChoChuDe,
   NGUON,
@@ -9,8 +11,10 @@ import {
   type DemChuDe,
   type DuLieuDanhGiaNgoai,
   type LoiTrich,
+  type MaChuDe,
   type MaNguon,
-  type TongDiem,
+  type TongNguon,
+  type TongQuanDiem,
 } from "@/domain/danh-gia-ngoai";
 
 /**
@@ -19,6 +23,18 @@ import {
  */
 
 type Chu = { vi: string; en: string };
+
+/** Đánh giá của một điểm hot: hiện khi khách chạm vào điểm ấy trên trang chủ. */
+export type TomTatDiem = {
+  tongQuan: TongQuanDiem;
+  /** Điểm chung Google + Tripadvisor, nặng theo số đánh giá. */
+  gop: { diem: number; soDanhGia: number } | null;
+  diem30: number | null;
+  so30: number;
+  khen: { ma: MaChuDe; so: number }[];
+  che: { ma: MaChuDe; so: number }[];
+  loi: LoiTrich[];
+};
 
 export type TomTatVung = {
   tongNen: { diem: number; soDanhGia: number; soDiem: number; tenNguon: string[] } | null;
@@ -29,10 +45,10 @@ export type TomTatVung = {
   /** "07:17" nếu hôm nay, không thì "26/11 07:17"; đã tính theo giờ Việt Nam. */
   capNhat: string | null;
   cu: boolean;
+  theoDiem: Record<string, TomTatDiem>;
 };
 
 export type TomTatTrangVung = TomTatVung & {
-  theoDiem: Record<string, TongDiem>;
   khen: { chuDe: DemChuDe; loi: LoiTrich | null }[];
   che: { chuDe: DemChuDe; loi: LoiTrich | null }[];
   loiViet: LoiTrich[];
@@ -65,7 +81,25 @@ export function gioCapNhat(capNhat: string | null, bayGio: Date): string | null 
   return ngay(new Date(capNhat)) === ngay(bayGio) ? gio : `${ngay(new Date(capNhat))} ${gio}`;
 }
 
-export function tomTatVung(duLieu: DuLieuDanhGiaNgoai | null, vung: string, bayGio: Date, soLoi = 8): TomTatVung | null {
+export function tomTatDiem(duLieu: DuLieuDanhGiaNgoai, vung: string, diem: string, bayGio: Date): TomTatDiem | null {
+  const cua = duLieu.banGhi.filter((bg) => bg.vung === vung && bg.diem === diem);
+  const t = tongDiem(duLieu, vung, diem, bayGio);
+  const nguon = Object.values(t.tongQuan).filter((n): n is TongNguon => Boolean(n));
+  if (cua.length === 0 && nguon.length === 0) return null;
+  const chuDe = demTheoChuDe(cua);
+  return {
+    tongQuan: t.tongQuan,
+    gop: diemGop(nguon),
+    diem30: t.diem30,
+    so30: t.so30,
+    khen: chuDe.filter((c) => c.khen >= 2).sort((a, b) => b.khen - a.khen).slice(0, 3).map((c) => ({ ma: c.ma, so: c.khen })),
+    // Khen, chê đều từ 2 lời trở lên mới nói, để một lời lẻ không thành "khách khen/chê".
+    che: chuDe.filter((c) => c.che >= 2).sort((a, b) => b.che - a.che).slice(0, 2).map((c) => ({ ma: c.ma, so: c.che })),
+    loi: chonLoi(cua, 4, 240, lienKetTheoTongQuan(duLieu.tongQuan)),
+  };
+}
+
+export function tomTatVung(duLieu: DuLieuDanhGiaNgoai | null, vung: string, bayGio: Date, soLoi = 8, cacDiem: readonly string[] = []): TomTatVung | null {
   if (!duLieu) return null;
   const t = tongVung(duLieu, vung, bayGio);
   const loi = chonLoi(duLieu.banGhi.filter((bg) => bg.vung === vung), soLoi, 160, lienKetTheoTongQuan(duLieu.tongQuan));
@@ -78,18 +112,23 @@ export function tomTatVung(duLieu: DuLieuDanhGiaNgoai | null, vung: string, bayG
     loi,
     capNhat: gioCapNhat(duLieu.capNhat, bayGio),
     cu: daCu(duLieu.capNhat, bayGio),
+    theoDiem: Object.fromEntries(
+      cacDiem.flatMap((d) => {
+        const td = tomTatDiem(duLieu, vung, d, bayGio);
+        return td ? [[d, td] as const] : [];
+      }),
+    ),
   };
 }
 
 export function tomTatTrangVung(duLieu: DuLieuDanhGiaNgoai | null, vung: string, cacDiem: readonly string[], bayGio: Date): TomTatTrangVung | null {
-  const co = tomTatVung(duLieu, vung, bayGio, 6);
+  const co = tomTatVung(duLieu, vung, bayGio, 6, cacDiem);
   if (!duLieu || !co) return null;
   const cua = duLieu.banGhi.filter((bg) => bg.vung === vung);
   const t = tongVung(duLieu, vung, bayGio);
   const lk = lienKetTheoTongQuan(duLieu.tongQuan);
   return {
     ...co,
-    theoDiem: Object.fromEntries(cacDiem.map((d) => [d, tongDiem(duLieu, vung, d, bayGio)])),
     khen: bangChung(cua, t.khen, true, lk),
     che: bangChung(cua, t.che, false, lk),
     loiViet: chonLoi(cua.filter((bg) => bg.ngonNgu === "vi"), 6, 220, lk),

@@ -4,6 +4,7 @@ import { docNgonNgu } from "@/lib/ngon-ngu-server";
 import { CauChuyenVietNam } from "@/components/viet-nam/cau-chuyen-viet-nam";
 import { docDuLieuHoacRong } from "@/lib/danh-gia-ngoai/kho";
 import { tomTatVung } from "@/lib/danh-gia-ngoai/tom-tat";
+import { diemTrenTrangChu } from "@/components/viet-nam/chu";
 import "@/components/viet-nam/viet-nam.css";
 
 /**
@@ -27,6 +28,6 @@ export default async function TrangChu({ searchParams }: PageProps) {
   // Lời khách thật (VN-04): chưa có dữ liệu thì mọi chương ẩn hẳn dải lời khách.
   const duLieu = await docDuLieuHoacRong();
   const bayGio = new Date();
-  const danhGia = Object.fromEntries(CAC_VUNG.map((v) => [v.slug, tomTatVung(duLieu, v.slug, bayGio)]));
+  const danhGia = Object.fromEntries(CAC_VUNG.map((v) => [v.slug, tomTatVung(duLieu, v.slug, bayGio, 0, diemTrenTrangChu(v).map((d) => d.slug))]));
   return <CauChuyenVietNam key={lang} vung={CAC_VUNG} lang={lang} thang={thang} danhGia={danhGia} />;
 }

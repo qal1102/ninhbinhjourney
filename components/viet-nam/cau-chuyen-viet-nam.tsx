@@ -9,12 +9,23 @@ import { GHI_CONG_ANH } from "@/content/viet-nam/ghi-cong-anh";
 import type { NgonNgu } from "@/lib/ngon-ngu";
 import { NutNgonNgu } from "@/components/shared/nut-ngon-ngu";
 import { useReducedMotion } from "@/components/shared/use-reduced-motion";
-import { BanDoChuS } from "./ban-do-chu-s";
 import { ChuongVung } from "./chuong-vung";
 import { lienKetTheoNgonNgu } from "./chu";
 import type { TomTatVung } from "@/lib/danh-gia-ngoai/tom-tat";
 
 const BanDoVietNam = dynamic(() => import("./ban-do-viet-nam"), { ssr: false });
+
+/**
+ * Chừa chỗ cho chữ màn mở đầu: máy tính chữ nằm nửa trái, điện thoại chữ nằm
+ * dưới đáy. Bản đồ vừa khung cả nước trong phần còn lại.
+ */
+function chuaMoDau() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  return w >= 1024
+    ? { top: 90, bottom: 40, left: Math.round(w * 0.46), right: 48 }
+    : { top: 84, bottom: Math.round(h * 0.44), left: 24, right: 24 };
+}
 
 /** Bảng màu màn mở đầu: sơn mài nâu đen, nét vàng. */
 const MO_DAU = { nen: "#1c0f0a", chu: "#f3e6cf", nhan: "#d6a64b" };
@@ -105,19 +116,20 @@ export function CauChuyenVietNam({ vung, lang, thang, danhGia = {} }: { vung: re
       </header>
 
       <main lang={lang}>
-        <section data-mo-dau className="relative flex min-h-svh flex-col justify-end overflow-hidden px-5 pb-14 pt-24 sm:px-10 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10 lg:px-14 lg:pb-0">
-          <div className="relative z-10 lg:pb-10">
+        <section data-mo-dau className="relative h-svh min-h-[560px] overflow-hidden">
+          {/* Bản đồ thật cả nước làm nền màn mở đầu: chín chấm vàng bấm được, Hoàng Sa, Trường Sa có tên. */}
+          <div className="absolute inset-0">
+            <BanDoVietNam vung={vung} lang={lang} dangXem={-1} onChon={nhayToi} className="h-full w-full" mauNhan={MO_DAU.nhan} hienTen chua={chuaMoDau} />
+          </div>
+          <div aria-hidden="true" className="vn-mo-dau-phu pointer-events-none absolute inset-0" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-10 sm:px-10 lg:inset-y-0 lg:right-auto lg:flex lg:w-[46%] lg:flex-col lg:justify-center lg:px-14 lg:pb-0">
             <p className="vn-nhan-nho" style={{ color: MO_DAU.nhan }}>{CHU.nhanMoDau[lang]}</p>
-            <h1 className="vn-tieu-de-mo mt-4">{THUONG_HIEU.ten[lang]}</h1>
-            <p className="mt-6 max-w-[34ch] text-lg leading-relaxed opacity-90 sm:text-xl">{CHU.moDau[lang]}</p>
-            <a href={`#vung-${vung[0].slug}`} className="vn-keo mt-10" onClick={(e) => { e.preventDefault(); nhayToi(0); }}>
+            <h1 className="vn-tieu-de-mo mt-3">{THUONG_HIEU.ten[lang]}</h1>
+            <p className="mt-5 max-w-[34ch] text-base leading-relaxed opacity-90 sm:text-xl">{CHU.moDau[lang]}</p>
+            <a href={`#vung-${vung[0].slug}`} className="vn-keo pointer-events-auto mt-8" onClick={(e) => { e.preventDefault(); nhayToi(0); }}>
               <span>{CHU.keo[lang]}</span>
               <span aria-hidden="true" className="vn-keo-mui">↓</span>
             </a>
-          </div>
-          {/* Điện thoại: chữ S đủ cả hai quần đảo nằm trọn bề ngang, chìm sau tiêu đề. */}
-          <div className="pointer-events-none absolute inset-x-3 top-16 opacity-55 sm:inset-x-auto sm:right-6 sm:w-[64vw] sm:opacity-75 lg:pointer-events-auto lg:relative lg:right-auto lg:top-auto lg:w-auto lg:opacity-100" style={{ color: MO_DAU.nhan }}>
-            <BanDoChuS vung={vung} lang={lang} veDan={!giam} hienTen className="h-auto w-full lg:h-[86vh] lg:w-auto" onChon={nhayToi} />
           </div>
         </section>
 
@@ -134,14 +146,6 @@ export function CauChuyenVietNam({ vung, lang, thang, danhGia = {} }: { vung: re
           </div>
         </div>
 
-        <nav
-          aria-label={CHU.dan[lang]}
-          className="vn-dai-s fixed bottom-4 right-2 z-50 h-[24svh] rounded-full px-1.5 py-3 transition-opacity duration-500 lg:hidden"
-          data-hien={dangXem >= 0 && !oKet ? "true" : undefined}
-          style={{ color: "var(--vn-nhan)" }}
-        >
-          <BanDoChuS vung={vung} lang={lang} dangXem={dangXem} nen={0.3} onChon={nhayToi} className="h-full w-auto" />
-        </nav>
 
         <section data-ket className="px-5 pb-16 pt-24 sm:px-10 lg:px-14" aria-labelledby="ket-tieu-de">
           <h2 id="ket-tieu-de" className="vn-tieu-de-ket scroll-mt-24">{CHU.ketTieuDe[lang]}</h2>

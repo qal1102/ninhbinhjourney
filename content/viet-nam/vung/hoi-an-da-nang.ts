@@ -30,7 +30,6 @@ export const HOI_AN_DA_NANG: Vung = {
   lienKet: "/vung/hoi-an-da-nang",
   banSac: {
     mau: { nen: "#4a2a10", chu: "#fbefd6", nhan: "#e8b84a", phu: "#e0574a" },
-    hoaTiet: "den-long",
     chuDan: { vi: "Phố đèn lồng, biển dài, tháp Chăm", en: "Lantern streets, long beaches, Cham towers" },
   },
   cauChuyen: {

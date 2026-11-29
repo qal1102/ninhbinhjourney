@@ -4,6 +4,8 @@ import { DAU_TRANG_BAO_MAT } from "./domain/bao-mat";
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_BUILD_DIST_DIR ?? ".next",
   poweredByHeader: false,
+  // Next 16 mặc định chỉ cho chất lượng 75: ảnh vùng to cả màn hình cần 85, ảnh tiêu đề Ninh Bình xin 95.
+  images: { qualities: [75, 85, 95] },
   // Phông chữ tiếng Việt cho PDF văn bản đọc bằng fs lúc chạy, nên phải kèm vào gói hàm.
   outputFileTracingIncludes: {
     "/api/erp/van-ban/**": ["./lib/van-ban/phong-chu/*.ttf"],

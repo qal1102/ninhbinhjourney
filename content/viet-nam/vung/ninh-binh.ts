@@ -30,7 +30,6 @@ export const NINH_BINH: Vung = {
   lienKet: "/ninh-binh",
   banSac: {
     mau: { nen: "#183f34", chu: "#f4efe3", nhan: "#d6a84a", phu: "#8fae9a" },
-    hoaTiet: "thuyen-hang",
     chuDan: { vi: "Ngồi thuyền luồn hang giữa núi đá vôi", en: "By rowing boat, through caves in the karst" },
   },
   cauChuyen: {

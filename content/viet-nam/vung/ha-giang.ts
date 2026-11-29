@@ -28,7 +28,6 @@ export const HA_GIANG: Vung = {
   lienKet: "/vung/ha-giang",
   banSac: {
     mau: { nen: "#2b2f33", chu: "#f3ede4", nhan: "#e0564c", phu: "#e7a6c0" },
-    hoaTiet: "deo",
     chuDan: { vi: "Đá xám, đèo cao, sông Nho Quế dưới vực", en: "Grey stone, high passes, the Nho Que far below" },
   },
   cauChuyen: {

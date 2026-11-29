@@ -1,6 +1,6 @@
 # Giấy phép ảnh: phu-quoc
 
-Ảnh tải từ Wikimedia Commons ngày 29/11/2026, thu về cạnh dài tối đa 2400px, nén WebP. Dùng lại phải ghi tác giả và giấy phép như dưới.
+Ảnh tải từ Wikimedia Commons ngày 29/11/2026, tải lại từ bản gốc lần hai cùng ngày, cạnh dài tối đa 2600px, WebP chất lượng 86. Dùng lại phải ghi tác giả và giấy phép như dưới.
 
 - `chinh.webp`: 1 Phu Quoc sunset. Tác giả: Elmschrat. Giấy phép: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en). Gốc: https://commons.wikimedia.org/wiki/File:1_Phu_Quoc_sunset.jpg
 - `bai-sao.webp`: Star Beach (Bãi Sao). Tác giả: Vnecofriendly. Giấy phép: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Gốc: https://commons.wikimedia.org/wiki/File:Star_Beach_(B%C3%A3i_Sao).jpg

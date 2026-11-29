@@ -13,7 +13,6 @@ export const DA_LAT: Vung = {
   lienKet: "/vung/da-lat",
   banSac: {
     mau: { nen: "#1d3a2c", chu: "#eef3ee", nhan: "#f0a7b8", phu: "#9cc4a8" },
-    hoaTiet: "suong-hoa",
     chuDan: { vi: "Thông, sương sớm và hồ giữa phố", en: "Pines, morning mist, a lake in town" },
   },
   cauChuyen: {

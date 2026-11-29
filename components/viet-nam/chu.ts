@@ -1,4 +1,5 @@
 import { trongMua, type Vung } from "@/content/viet-nam";
+import { DIEM_THEO_DOI } from "@/domain/danh-gia-ngoai";
 import type { NgonNgu } from "@/lib/ngon-ngu";
 
 const THANG_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -36,4 +37,13 @@ export function viDo(vi: number, lang: NgonNgu) {
 export function nutChinh(v: Vung, lang: NgonNgu) {
   if (v.trangThai === "van-hanh") return lang === "en" ? "Tickets and trip planning" : "Mua vé và lên lịch";
   return lang === "en" ? `See ${v.ten.en}` : `Xem ${v.ten.vi}`;
+}
+
+/**
+ * Ba điểm hot hiện ở chương trang chủ: điểm đang lấy đánh giá đứng trước, để
+ * chạm vào là có lời khách; còn lại giữ thứ tự biên tập.
+ */
+export function diemTrenTrangChu(v: Vung) {
+  const coDanhGia = new Set(DIEM_THEO_DOI.filter((d) => d.vung === v.slug).map((d) => d.diem));
+  return [...v.diemHot].sort((a, b) => Number(coDanhGia.has(b.slug)) - Number(coDanhGia.has(a.slug))).slice(0, 3);
 }

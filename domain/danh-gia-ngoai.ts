@@ -301,8 +301,9 @@ export function tongVung(duLieu: DuLieuDanhGiaNgoai, vung: string, bayGio: Date)
     diem30: diemTrungBinh(ba0),
     so30: ba0.length,
     cau: cauTong(cua),
-    khen: [...chuDe].filter((c) => c.khen > 0).sort((a, b) => b.khen - a.khen).slice(0, 3),
-    che: [...chuDe].filter((c) => c.che > 0).sort((a, b) => b.che - a.che).slice(0, 3),
+    // Từ 2 lượt nhắc trở lên mới thành "khen nhiều" / "phàn nàn nhiều".
+    khen: [...chuDe].filter((c) => c.khen >= 2).sort((a, b) => b.khen - a.khen).slice(0, 3),
+    che: [...chuDe].filter((c) => c.che >= 2).sort((a, b) => b.che - a.che).slice(0, 3),
   };
 }
 

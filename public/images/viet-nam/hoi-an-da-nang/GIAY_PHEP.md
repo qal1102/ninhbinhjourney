@@ -1,6 +1,6 @@
 # Giấy phép ảnh: hoi-an-da-nang
 
-Ảnh tải từ Wikimedia Commons ngày 29/11/2026, thu về cạnh dài tối đa 2400px, nén WebP. Dùng lại phải ghi tác giả và giấy phép như dưới.
+Ảnh tải từ Wikimedia Commons ngày 29/11/2026, tải lại từ bản gốc lần hai cùng ngày, cạnh dài tối đa 2600px, WebP chất lượng 86. Dùng lại phải ghi tác giả và giấy phép như dưới.
 
 - `chinh.webp`: Hoi An - HoiAn1457. Tác giả: lumoplank. Giấy phép: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en). Gốc: https://commons.wikimedia.org/wiki/File:Hoi_An_-_HoiAn1457.jpg
 - `hoi-an.webp`: Hội An, Ancient Town, 2020-01 CN-11. Tác giả: Steffen Schmitz (more photos). Giấy phép: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Gốc: https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-11.jpg

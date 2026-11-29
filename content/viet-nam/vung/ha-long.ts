@@ -25,7 +25,6 @@ export const HA_LONG: Vung = {
   lienKet: "/vung/ha-long",
   banSac: {
     mau: { nen: "#0f3b3e", chu: "#e8f3f0", nhan: "#7cc6b8", phu: "#a7a9a4" },
-    hoaTiet: "nui-nuoc",
     chuDan: { vi: "Hơn nghìn hòn đảo đá vôi giữa biển", en: "Over a thousand limestone islands at sea" },
   },
   cauChuyen: {

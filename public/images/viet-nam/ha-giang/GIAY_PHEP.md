@@ -1,6 +1,6 @@
 # Giấy phép ảnh: ha-giang
 
-Ảnh tải từ Wikimedia Commons ngày 29/11/2026, thu về cạnh dài tối đa 2400px, nén WebP. Dùng lại phải ghi tác giả và giấy phép như dưới.
+Ảnh tải từ Wikimedia Commons ngày 29/11/2026, tải lại từ bản gốc lần hai cùng ngày, cạnh dài tối đa 2600px, WebP chất lượng 86. Dùng lại phải ghi tác giả và giấy phép như dưới.
 
 - `chinh.webp`: Mã Pí Lèng Pass, Vietnam. Tác giả: Hoach Le Dinh. Giấy phép: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en). Gốc: https://commons.wikimedia.org/wiki/File:M%C3%A3_P%C3%AD_L%C3%A8ng_Pass,_Vietnam.jpg
 - `ma-pi-leng.webp`: Ma Pi Leng pass viewed from Meo Vac in 2014 01. Tác giả: Vuong Tri Binh. Giấy phép: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Gốc: https://commons.wikimedia.org/wiki/File:Ma_Pi_Leng_pass_viewed_from_Meo_Vac_in_2014_01.jpg

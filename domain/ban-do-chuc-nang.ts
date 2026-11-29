@@ -834,6 +834,20 @@ export const BAN_DO_CHUC_NANG: readonly NhomChucNang[] = [
         ],
       },
       {
+        id: "chin-vung",
+        ten: "Theo dõi chín vùng",
+        moTa: "Khách chấm các điểm hot của chín vùng thế nào trên Google Maps và Tripadvisor, đang chê gì, vùng nào vào mùa, lượng khách có nguồn; bấm một vùng xem từng điểm đến.",
+        vai: "director",
+        duongDan: "/erp/vung",
+        diem: "chin-vung",
+        moi: "29/11",
+        cacViec: [
+          "Đọc chín dòng từ Hà Giang vào Phú Quốc: điểm 30 ngày kèm mũi tên so với 30 ngày trước, lời mới 7 ngày, chủ đề bị chê nhiều nhất.",
+          "Bấm tên một vùng: điểm Google và Tripadvisor của từng điểm đến, điểm theo tuần tám tuần, lượng khách kèm nguồn.",
+          "Bấm \"Tải Excel\" để mang bảng đi họp; dòng Ninh Bình có lối \"Mở điều hành Ninh Bình\".",
+        ],
+      },
+      {
         id: "suc-chua-ca-vung",
         ten: "Sức chứa giờ này của cả vùng",
         moTa: "Trên màn Toàn vùng: lượt qua cổng giờ này của từng cơ sở và điểm nghẽn đầy nhất, có mức màu như màn Sức chứa.",

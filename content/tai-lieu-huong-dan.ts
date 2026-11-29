@@ -175,6 +175,7 @@ export const DE_LAM_GI: Record<string, string> = {
   "lich-mua-vu": "Lễ hội Hoa Lư, lễ hội Tràng An tháng ba âm lịch, khai hội Bái Đính, mùa lúa chín và mùa hoa súng Tam Cốc: lịch tự đổi ngày âm ra dương, nhắc trước ngày nên chuẩn bị. Chiến dịch lên sớm, khỏi cảnh nước tới chân mới nhảy.",
 
   // A.7 Công cụ của giám đốc
+  "chin-vung": "Giám đốc biết khách cả nước đang khen chê gì ở chín vùng mà khỏi mở từng trang Google Maps, Tripadvisor.",
   "toan-vung": "Bốn cơ sở trên một màn: khách, tiền, sự cố, việc chờ quyết. Giám đốc khỏi gọi bốn cuộc điện thoại mỗi sáng.",
   "suc-chua-ca-vung": "Giờ này nơi nào sắp đầy, nơi nào còn thoáng; biết vậy thì mời khách sang nơi vắng thay vì để một bến quá tải.",
   "ghi-bang-giong-noi": "Nói một câu như dặn đồng nghiệp, trợ lý viết thành việc có người nhận, có hạn. Việc nghĩ ra trên đường đi khỏi phải đợi về tới bàn.",

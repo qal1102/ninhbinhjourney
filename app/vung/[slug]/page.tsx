@@ -3,6 +3,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CAC_VUNG, layVung, THUONG_HIEU } from "@/content/viet-nam";
 import { docNgonNgu } from "@/lib/ngon-ngu-server";
 import { TrangVung } from "@/components/viet-nam/trang-vung";
+import { docDuLieuHoacRong } from "@/lib/danh-gia-ngoai/kho";
+import { tomTatTrangVung } from "@/lib/danh-gia-ngoai/tom-tat";
 import "@/components/viet-nam/viet-nam.css";
 
 /** Trang một vùng (kế hoạch VN, VN-03). Ninh Bình có trang riêng `/ninh-binh`. */
@@ -47,5 +49,6 @@ export default async function TrangVungPage({ params, searchParams }: PageProps)
   }
   const lang = await docNgonNgu(thamSo);
   const thang = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Ho_Chi_Minh", month: "numeric" }).format(new Date()));
-  return <TrangVung v={v} lang={lang} thang={thang} />;
+  const danhGia = tomTatTrangVung(await docDuLieuHoacRong(), v.slug, v.diemHot.map((d) => d.slug), new Date());
+  return <TrangVung v={v} lang={lang} thang={thang} danhGia={danhGia} />;
 }

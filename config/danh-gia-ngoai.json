@@ -1,0 +1,38 @@
+{
+  "nhanhDuLieu": "du-lieu-danh-gia",
+  "tepDuLieu": "danh-gia-ngoai.json",
+  "chuDe": {
+    "canh-quan": "Cảnh quan",
+    "dich-vu": "Dịch vụ và nhân viên",
+    "gia": "Giá cả",
+    "ve-sinh": "Vệ sinh",
+    "cheo-keo": "Chèo kéo, xin tip",
+    "dong-duc": "Đông đúc, chờ lâu",
+    "an-uong": "Ăn uống",
+    "di-lai": "Đường đi, gửi xe"
+  },
+  "nguon": {
+    "google": { "ten": "Google Maps", "actor": "compass~google-maps-reviews-scraper" },
+    "tripadvisor": { "ten": "Tripadvisor", "actor": "maxcopell~tripadvisor-reviews" }
+  },
+  "diem": [
+    { "vung": "ha-giang", "diem": "ma-pi-leng", "google": "ChIJ_asNkXvnyzYR2jED3acl688" },
+    { "vung": "ha-giang", "diem": "lung-cu", "google": "ChIJxzMMivbhyzYRH5HpywpNLDA", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g1544599-d6932298-Reviews-Lung_Cu_Flag_Tower-Ha_Giang_Ha_Giang_Province.html" },
+    { "vung": "ha-noi", "diem": "ho-guom", "google": "ChIJlclXM5WrNTERDqL5tGu_ugE", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g293924-d311070-Reviews-Lake_of_the_Restored_Sword_Hoan_Kiem_Lake-Hanoi.html" },
+    { "vung": "ha-noi", "diem": "van-mieu", "google": "ChIJZ73nJpmrNTERHt_VdIgHDlg", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g293924-d311083-Reviews-Temple_of_Literature_National_University-Hanoi.html" },
+    { "vung": "ha-long", "diem": "ti-top", "google": "ChIJn0IdS2paSjERs1VmGJCfm60", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g293923-d4795456-Reviews-Ti_Top_Island-H_Long_Bay_Quang_Ninh_Province.html" },
+    { "vung": "ninh-binh", "diem": "trang-an", "google": "ChIJn9cZWcp7NjER_tFgRmNFgwU", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g303945-d2484803-Reviews-Trang_An_Grottoes-Ninh_Binh_Ninh_Binh_Province.html" },
+    { "vung": "ninh-binh", "diem": "tam-coc-bich-dong", "google": "ChIJpWmYell6NjERCt9I1i9QHxU", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g12866457-d552590-Reviews-Tam_C_c_Bich_D_ng-Ninh_Hai_Hoa_Lu_District_Ninh_Binh_Province.html" },
+    { "vung": "ninh-binh", "diem": "bai-dinh", "google": "ChIJU42tIrB-NjERhcIxUnHsSIs", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g12569803-d2267819-Reviews-Bai_Dinh_Pagoda-Gia_Sinh_Ninh_Binh_Province.html" },
+    { "vung": "hue", "diem": "dai-noi", "google": "ChIJ-zZHO4GhQTER8_Eb9kDoaEE" },
+    { "vung": "hue", "diem": "thien-mu", "google": "ChIJ0wVgLJemQTERunn1THqLJvc", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g293926-d451126-Reviews-Thien_Mu_Pagoda-Hue_Thua_Thien_Hue_Province.html" },
+    { "vung": "hoi-an-da-nang", "diem": "pho-co-hoi-an", "google": "ChIJE3yuYgAPQjERnAMwgxxwoN4" },
+    { "vung": "hoi-an-da-nang", "diem": "cau-vang", "google": "ChIJj9PFGT33QTERDbUKRxFsdmM", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g298085-d14991251-Reviews-Golden_Bridge-Da_Nang.html" },
+    { "vung": "da-lat", "diem": "ho-xuan-huong", "google": "ChIJL9Ajjd8ScTERNAPClxAZWEY", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g293922-d451022-Reviews-Xuan_Huong_Lake-Da_Lat_Lam_Dong_Province.html" },
+    { "vung": "da-lat", "diem": "ga-da-lat", "google": "ChIJg63CWVQScTER-2-TYuyq4PY", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g293922-d451014-Reviews-Dalat_Railway_Station_And_Museum-Da_Lat_Lam_Dong_Province.html" },
+    { "vung": "tp-hcm", "diem": "buu-dien", "google": "ChIJRxocgI4udTERspsje3PV-LA", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g293925-d311089-Reviews-Saigon_Central_Post_Office-Ho_Chi_Minh_City.html" },
+    { "vung": "tp-hcm", "diem": "cu-chi", "google": "ChIJ1dVWZ-0zCzER4Z3BbPG2g7o" },
+    { "vung": "phu-quoc", "diem": "bai-sao", "google": "ChIJL4toWTGRpzERqGuxiUPhdLQ" },
+    { "vung": "phu-quoc", "diem": "cap-treo-hon-thom", "google": "ChIJvxdKNoKWpzERAWSyG5rABsg", "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g12520037-d13563044-Reviews-Hon_Thom_Cable_Car-An_Thoi_Phu_Quoc_Island_Kien_Giang_Province.html" }
+  ]
+}

@@ -12,6 +12,7 @@ import { useReducedMotion } from "@/components/shared/use-reduced-motion";
 import { BanDoChuS } from "./ban-do-chu-s";
 import { ChuongVung } from "./chuong-vung";
 import { lienKetTheoNgonNgu } from "./chu";
+import type { TomTatVung } from "@/lib/danh-gia-ngoai/tom-tat";
 
 const BanDoVietNam = dynamic(() => import("./ban-do-viet-nam"), { ssr: false });
 
@@ -39,7 +40,7 @@ const CHU = {
   veDau: { vi: "Lên đầu trang", en: "Back to top" },
 } as const;
 
-export function CauChuyenVietNam({ vung, lang, thang }: { vung: readonly Vung[]; lang: NgonNgu; thang: number }) {
+export function CauChuyenVietNam({ vung, lang, thang, danhGia = {} }: { vung: readonly Vung[]; lang: NgonNgu; thang: number; danhGia?: Record<string, TomTatVung | null> }) {
   const [dangXem, setDangXem] = useState(-1);
   const [oKet, setOKet] = useState(false);
   const goc = useRef<HTMLDivElement>(null);
@@ -128,7 +129,7 @@ export function CauChuyenVietNam({ vung, lang, thang }: { vung: readonly Vung[];
           </aside>
           <div>
             {vung.map((v, i) => (
-              <ChuongVung key={v.slug} v={v} i={i} tong={vung.length} lang={lang} thang={thang} />
+              <ChuongVung key={v.slug} v={v} i={i} tong={vung.length} lang={lang} thang={thang} danhGia={danhGia[v.slug]} />
             ))}
           </div>
         </div>

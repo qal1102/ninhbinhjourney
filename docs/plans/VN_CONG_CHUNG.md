@@ -25,7 +25,7 @@ Chủ dự án duyệt 28/11/2026, đổi scope cùng ngày: từ ERP một vùn
 | Vùng (chủ dự án để em chọn) | Chín vùng, Bắc vào Nam: `ha-giang`, `ha-noi`, `ha-long`, `ninh-binh`, `hue`, `hoi-an-da-nang`, `da-lat`, `tp-hcm`, `phu-quoc` |
 | ERP vùng khác | **Theo dõi**, không vận hành: điểm hot, điểm đánh giá, khen chê theo chủ đề, mùa, lượng khách có nguồn. Không bán vé, không nhân viên. Ninh Bình giữ ERP đầy đủ như cũ. Lõi vẫn một tenant |
 | Lượng khách | Chỉ hiện số đã công bố (Sở Du lịch, Cục Du lịch, báo lớn dẫn số chính thức) kèm nguồn và kỳ. Không có thì không hiện ô ấy. Không sinh số mẫu (HANDOFF B.9) |
-| Đánh giá | Google Maps + Tripadvisor qua Apify, **2 lần mỗi ngày, gói miễn phí**. Trang ghi "cập nhật lúc …", không gọi là thời gian thực |
+| Đánh giá | Google Maps + Tripadvisor qua Apify, gói miễn phí. **Sửa 29/11: mỗi ngày một lần** (đo lượt thật: Google ~0,0006 USD/lời, Tripadvisor ~0,004 USD/lời; hai lần/ngày dễ vượt 5 USD miễn phí, mà dự án không được tốn một xu). Trang ghi "cập nhật lúc …", không gọi là thời gian thực |
 | Tên làm việc | Hành trình Việt Nam / Vietnam Journey. Tên nằm một chỗ: `content/viet-nam/thuong-hieu.ts` |
 | Tỉnh sau sáp nhập 2025 | Gọi vùng bằng tên điểm đến. Tên tỉnh chỉ ghi kèm khi đã tra theo địa giới mới (xem mục 4) |
 | Bản đồ Việt Nam | **Bắt buộc** hiện Quần đảo Hoàng Sa và Quần đảo Trường Sa, ghi tên tiếng Việt; che nhãn tên nước ngoài của bản đồ nền nếu có ("Paracel", "Spratly", "Xisha", "Nansha"…) |

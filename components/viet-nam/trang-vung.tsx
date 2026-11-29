@@ -6,6 +6,8 @@ import type { NgonNgu } from "@/lib/ngon-ngu";
 import { DauTrangVietNam } from "./dau-trang";
 import { HoaTiet } from "./hoa-tiet";
 import { dongMua, lienKetTheoNgonNgu, viDo } from "./chu";
+import { KhachNoiGi } from "./khach-noi-gi";
+import type { TomTatTrangVung } from "@/lib/danh-gia-ngoai/tom-tat";
 
 const THANG_NGAN = { vi: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
 
@@ -38,6 +40,34 @@ function DongNguon({ ds, lang }: { ds: readonly Nguon[]; lang: NgonNgu }) {
   );
 }
 
+/** Điểm Google, Tripadvisor của một nơi, có liên kết về trang của nơi ấy. */
+function DiemDanhGia({ t, lang, mauNhan }: { t?: TomTatTrangVung["theoDiem"][string]; lang: NgonNgu; mauNhan: string }) {
+  if (!t) return null;
+  const ds = (["google", "tripadvisor"] as const).flatMap((n) => {
+    const x = t.tongQuan[n];
+    return x ? [{ n, ...x }] : [];
+  });
+  if (!ds.length) return null;
+  const so = (n: number, le: number) => n.toLocaleString(lang === "en" ? "en-GB" : "vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le });
+  return (
+    <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {ds.map((x) => {
+        const chu = (
+          <>
+            <span className="font-semibold" style={{ color: mauNhan }}>{so(x.diem, 1)}</span> {x.n === "google" ? "Google" : "Tripadvisor"}{" "}
+            <span className="opacity-60">({so(x.soDanhGia, 0)})</span>
+          </>
+        );
+        return x.lienKet ? (
+          <a key={x.n} href={x.lienKet} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">{chu}</a>
+        ) : (
+          <span key={x.n}>{chu}</span>
+        );
+      })}
+    </p>
+  );
+}
+
 function soDep(so: number, lang: NgonNgu) {
   if (so >= 1_000_000) {
     const tr = (so / 1_000_000).toLocaleString(lang === "en" ? "en-GB" : "vi-VN", { maximumFractionDigits: 1 });
@@ -46,7 +76,7 @@ function soDep(so: number, lang: NgonNgu) {
   return so.toLocaleString(lang === "en" ? "en-GB" : "vi-VN");
 }
 
-export function TrangVung({ v, lang, thang }: { v: Vung; lang: NgonNgu; thang: number }) {
+export function TrangVung({ v, lang, thang, danhGia }: { v: Vung; lang: NgonNgu; thang: number; danhGia?: TomTatTrangVung | null }) {
   const m = v.banSac.mau;
   const viTri = CAC_VUNG.findIndex((x) => x.slug === v.slug);
   const truoc = CAC_VUNG[viTri - 1];
@@ -97,6 +127,7 @@ export function TrangVung({ v, lang, thang }: { v: Vung; lang: NgonNgu; thang: n
                 ) : null}
                 <h3 className="mt-4 font-display text-3xl leading-tight">{d.ten[lang]}</h3>
                 <p className="mt-2 max-w-[48ch] leading-relaxed opacity-85">{d.mot[lang]}</p>
+                <DiemDanhGia t={danhGia?.theoDiem[d.slug]} lang={lang} mauNhan={m.nhan} />
                 <DongNguon ds={d.nguon} lang={lang} />
               </li>
             ))}
@@ -147,6 +178,8 @@ export function TrangVung({ v, lang, thang }: { v: Vung; lang: NgonNgu; thang: n
             ))}
           </section>
         ) : null}
+
+        {danhGia ? <KhachNoiGi t={danhGia} lang={lang} mauNhan={m.nhan} /> : null}
 
         <nav className="grid border-t sm:grid-cols-2" style={{ borderColor: `color-mix(in srgb, ${m.chu} 18%, transparent)` }} aria-label={lang === "en" ? "Neighbouring regions" : "Vùng kế bên"}>
           {[truoc && { v: truoc, nhan: CHU.vungTruoc[lang], mui: "↑" }, sau && { v: sau, nhan: CHU.vungSau[lang], mui: "↓" }]

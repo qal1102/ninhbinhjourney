@@ -3,13 +3,15 @@ import Link from "next/link";
 import type { Vung } from "@/content/viet-nam";
 import type { NgonNgu } from "@/lib/ngon-ngu";
 import { HoaTiet } from "./hoa-tiet";
+import { DaiDanhGia } from "./dai-danh-gia";
+import type { TomTatVung } from "@/lib/danh-gia-ngoai/tom-tat";
 import { dongMua, lienKetTheoNgonNgu, nutChinh, viDo } from "./chu";
 
 /**
  * Một chương vùng trên trang chủ. Nền chương trong suốt: màu nền do khung
  * ngoài đổi mượt theo chương đang xem (`--vn-nen`), nên chuyển vùng không cắt cứng.
  */
-export function ChuongVung({ v, i, tong, lang, thang }: { v: Vung; i: number; tong: number; lang: NgonNgu; thang: number }) {
+export function ChuongVung({ v, i, tong, lang, thang, danhGia }: { v: Vung; i: number; tong: number; lang: NgonNgu; thang: number; danhGia?: TomTatVung | null }) {
   const mua = dongMua(v, thang, lang);
   const so = `${String(i + 1).padStart(2, "0")} / ${String(tong).padStart(2, "0")}`;
   return (
@@ -78,6 +80,8 @@ export function ChuongVung({ v, i, tong, lang, thang }: { v: Vung; i: number; to
             </li>
           ))}
         </ul>
+
+        {danhGia ? <DaiDanhGia t={danhGia} lang={lang} mauNhan={v.banSac.mau.nhan} /> : null}
 
         <Link
           href={lienKetTheoNgonNgu(v.lienKet, lang)}

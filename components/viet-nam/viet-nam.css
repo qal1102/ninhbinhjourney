@@ -179,6 +179,19 @@
   pointer-events: auto;
 }
 
+/* Dải lời khách trôi ngang chậm; dừng khi rê chuột, chạm hay đưa phím vào. */
+.vn-loi-bang {
+  animation: vn-truot 70s linear infinite;
+}
+.vn-loi-truot:hover .vn-loi-bang,
+.vn-loi-truot:focus-within .vn-loi-bang,
+.vn-loi-truot:active .vn-loi-bang {
+  animation-play-state: paused;
+}
+.vn-loi-truot {
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 92%, transparent 100%);
+}
+
 /* Vệt đèn xe TP.HCM: nhịp nhanh, chạy liên tục. */
 .vn-vet-den {
   animation: vn-chay 1.6s linear infinite;
@@ -229,6 +242,11 @@
   outline-offset: 3px;
 }
 
+@keyframes vn-truot {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @keyframes vn-ve {
   to {
     stroke-dashoffset: 0;
@@ -267,6 +285,7 @@
     opacity: 1;
   }
   .vn-keo-mui,
+  .vn-loi-bang,
   .vn-vet-den {
     animation: none;
   }

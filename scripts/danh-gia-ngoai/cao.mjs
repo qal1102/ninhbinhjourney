@@ -19,8 +19,8 @@
 //   Tripadvisor ~0,004 USD/lời. Nên chạy MỖI NGÀY MỘT LƯỢT, mỗi điểm tối đa
 //   SO_TOI_DA_GOOGLE (mặc định 6) và SO_TOI_DA_TRIPADVISOR (mặc định 10) lời;
 //   18 điểm Google chạm trần mỗi ngày là ~0,065 USD, tức ~2 USD/tháng.
-// - Chỉ lấy lời từ ngày của lời mới nhất đã có, không lấy chồng thêm ngày:
-//   lời đã có mà lấy lại vẫn bị tính tiền.
+// - Lời đã có mà lấy lại vẫn bị tính tiền: mỗi điểm chỉ lấy từ ngày lời mới
+//   nhất, không lùi quá 2 ngày (xem `ngayBatDau`). Ước ~2,3 USD/tháng.
 // - Trước mỗi lượt hỏi Apify đã dùng bao nhiêu trong tháng; từ GIOI_HAN_USD
 //   (mặc định 3 USD, trần 4) trở lên, hoặc không hỏi được, thì không cào.
 // - Gemini dùng hạn mức miễn phí; mỗi yêu cầu gửi cả lô đánh giá.
@@ -71,15 +71,25 @@ export async function docDuLieuCu(duongDan) {
 
 export const khoaDiem = (vung, diem) => `${vung}/${diem}`;
 
-/** Ngày bắt đầu lấy cho một điểm và nguồn: ngày của bản ghi mới nhất, lần đầu thì lùi 30 ngày. */
+/**
+ * Ngày bắt đầu lấy cho một điểm và nguồn.
+ * - Nguồn chưa có lời nào (lượt đầu): lùi 30 ngày để có dữ liệu gốc.
+ * - Sau đó: ngày của lời mới nhất, nhưng không lùi quá 2 ngày. Lượt gộp mọi
+ *   điểm lấy mốc sớm nhất, nên một điểm vắng lời (lời mới nhất từ đầu tháng)
+ *   từng kéo cả lượt lấy lại cả tháng và trả tiền cho lời đã có (đo 29/11:
+ *   43 lời Tripadvisor, 0 lời mới, 0,165 USD). Chạy mỗi ngày nên 2 ngày là đủ.
+ */
 export function ngayBatDau(banGhi, vung, diem, nguon, bayGio = new Date()) {
   let moiNhat = 0;
+  let nguonDaCo = false;
   for (const bg of banGhi) {
-    if (bg.vung !== vung || bg.diem !== diem || bg.nguon !== nguon) continue;
+    if (bg.nguon !== nguon) continue;
+    nguonDaCo = true;
+    if (bg.vung !== vung || bg.diem !== diem) continue;
     const t = Date.parse(bg.ngay);
     if (Number.isFinite(t) && t > moiNhat) moiNhat = t;
   }
-  const moc = moiNhat || bayGio.getTime() - 30 * DAY_MS;
+  const moc = nguonDaCo ? Math.max(moiNhat, bayGio.getTime() - 2 * DAY_MS) : bayGio.getTime() - 30 * DAY_MS;
   return new Date(moc).toISOString().slice(0, 10);
 }
 

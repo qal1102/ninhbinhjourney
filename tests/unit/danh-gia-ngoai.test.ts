@@ -168,13 +168,21 @@ describe("đánh giá ngoài: số gộp", () => {
 describe("script lấy đánh giá", () => {
   const muc = { vung: "ninh-binh", diem: "trang-an", google: "ChIJabc", tripadvisor: "https://www.tripadvisor.com/Attraction_Review-g1-d2484803-Reviews-x.html" };
 
-  it("ngày bắt đầu: lần đầu lùi 30 ngày, sau đó từ ngày của lời mới nhất (không lấy chồng, khỏi trả tiền hai lần)", () => {
+  it("ngày bắt đầu: lượt đầu lùi 30 ngày; sau đó từ lời mới nhất nhưng không lùi quá 2 ngày", () => {
     const bay = new Date("2026-11-29T00:00:00.000Z");
     expect(cao.ngayBatDau([], "ninh-binh", "trang-an", "google", bay)).toBe("2026-10-30");
-    const cu = [{ vung: "ninh-binh", diem: "trang-an", nguon: "google", ngay: "2026-11-20T10:00:00.000Z" }];
-    expect(cao.ngayBatDau(cu, "ninh-binh", "trang-an", "google", bay)).toBe("2026-11-20");
+    const cu = [
+      { vung: "ninh-binh", diem: "trang-an", nguon: "google", ngay: "2026-11-28T10:00:00.000Z" },
+      { vung: "hue", diem: "dai-noi", nguon: "google", ngay: "2026-11-02T10:00:00.000Z" },
+    ];
+    expect(cao.ngayBatDau(cu, "ninh-binh", "trang-an", "google", bay)).toBe("2026-11-28");
+    // Điểm vắng lời không kéo cả lượt về đầu tháng (trả tiền cho lời đã có).
+    expect(cao.ngayBatDau(cu, "hue", "dai-noi", "google", bay)).toBe("2026-11-27");
+    // Điểm chưa có lời nào nhưng nguồn đã có dữ liệu: cũng chỉ lùi 2 ngày.
+    expect(cao.ngayBatDau(cu, "da-lat", "ga-da-lat", "google", bay)).toBe("2026-11-27");
+    // Nguồn chưa có lời nào: lượt đầu lùi 30 ngày.
     expect(cao.ngayBatDau(cu, "ninh-binh", "trang-an", "tripadvisor", bay)).toBe("2026-10-30");
-    expect(cao.ngaySomNhat(["2026-11-18", "2026-10-30"])).toBe("2026-10-30");
+    expect(cao.ngaySomNhat(["2026-11-28", "2026-11-27"])).toBe("2026-11-27");
   });
 
   it("chuẩn hoá Google, không giữ tên người viết", () => {

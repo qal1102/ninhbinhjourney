@@ -21,6 +21,7 @@ import { DESTINATIONS } from "@/content/destinations";
 import { batNgoaiTuyen, luuVeTrenMay } from "@/lib/ve-luu-may";
 import { CO_SO_THEO_UUID, DuBaoDoDong } from "@/components/commerce/du-bao-do-dong";
 import { MaCaNgay } from "@/components/commerce/ma-ca-ngay";
+import { TheQuocTe, type KetQuaTraThe } from "@/components/commerce/the-quoc-te";
 
 type VisitorGroupApiResponse =
   | { accepted: true; group: VisitorGroupStatus }
@@ -291,6 +292,10 @@ export function CustomerBookingCheckout({
   // trong 15 phút là xong, quá hạn thì chỗ tự nhả. Trả tại điểm lùi xuống
   // làm lối phụ.
   const [payAtSite, setPayAtSite] = useState(false);
+  // VN-06: trả bằng thẻ quốc tế (giả lập). Đi chung phiếu và lệnh xác nhận
+  // của lối QR; chỉ khác chỗ khách nhập thẻ thử thay vì quét mã.
+  const [traThe, setTraThe] = useState(false);
+  const [theDaTra, setTheDaTra] = useState<KetQuaTraThe | null>(null);
   // Mã QR thanh toán đang hiện: đường dẫn nó trỏ tới và ảnh của nó.
   const [qr, setQr] = useState<{ payUrl: string; dataUrl: string } | null>(null);
   // Có liên hệ nào thật sự được gửi lên cùng đơn này không. Đọc lại ô nhập lúc
@@ -566,6 +571,7 @@ export function CustomerBookingCheckout({
   function invalidateHold() {
     setHold(null);
     setQr(null);
+    setTheDaTra(null);
     setConfirmation(null);
     setMessage("");
     holdRequestId.current = crypto.randomUUID();
@@ -609,6 +615,7 @@ export function CustomerBookingCheckout({
       const payload = await responsePayload(response, lang) as HoldResult;
       setHold(payload);
       setQr(null);
+      setTheDaTra(null);
       setConfirmation(null);
       paymentRequestId.current = crypto.randomUUID();
       setMessage(t("Chỗ của bạn đã được giữ. Bạn có 15 phút để hoàn tất.", "Your seats are held. You have 15 minutes to finish."));
@@ -736,7 +743,9 @@ export function CustomerBookingCheckout({
         setConfirmation(payload);
         setContactSaved(true);
         setQr(null);
-        setMessage(t("Đã nhận thanh toán qua mã QR. Vé của bạn ở ngay bên dưới.", "Payment received by QR code. Your ticket is right below."));
+        setMessage(traThe
+          ? t("Đã nhận thanh toán thẻ (thử). Vé của bạn ở ngay bên dưới.", "Card payment received (test). Your ticket is right below.")
+          : t("Đã nhận thanh toán qua mã QR. Vé của bạn ở ngay bên dưới.", "Payment received by QR code. Your ticket is right below."));
       } catch {
         // Mạng chập chờn thì lần sau hỏi lại, không làm phiền khách.
       }
@@ -747,7 +756,7 @@ export function CustomerBookingCheckout({
       dung = true;
       window.clearInterval(timer);
     };
-  }, [qr, hold, confirmation, t]);
+  }, [qr, hold, confirmation, t, traThe]);
 
   async function createVisitorGroup(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -1162,7 +1171,11 @@ export function CustomerBookingCheckout({
             {...chi("xong", "Xong: vé đã phát, đồng hồ giữ chỗ đã dừng. Bấm \"Sang bước 2\" để xem đơn này trong ERP.")}
           >
             <p className="rounded-2xl bg-[#dceadd] p-4 font-bold text-[#183f34]">
-              {confirmation.payment.mode === "qr-transfer" ? t("Đã thanh toán bằng QR", "Paid by QR code") : t("Đã xác nhận", "Confirmed")} · {confirmation.order.code}
+              {confirmation.payment.mode === "qr-transfer"
+                ? theDaTra
+                  ? t(`Đã thanh toán bằng thẻ ${theDaTra.loai} ···· ${theDaTra.bonSo} (thanh toán thử)`, `Paid by ${theDaTra.loai} ···· ${theDaTra.bonSo} (test payment)`)
+                  : t("Đã thanh toán bằng QR", "Paid by QR code")
+                : t("Đã xác nhận", "Confirmed")} · {confirmation.order.code}
             </p>
 
             <ChuyenCuaBan
@@ -1472,7 +1485,22 @@ export function CustomerBookingCheckout({
           </>
         ) : (
           <>
-          {qr ? (
+          {qr && traThe ? (
+            theDaTra ? (
+              <p role="status" data-testid="the-da-tra" className="mt-7 rounded-2xl bg-[#f4f0e7] p-5 text-center text-sm font-bold text-[#356957]">
+                {t("Đã trả bằng thẻ, đang phát vé…", "Card accepted, issuing your tickets…")}
+              </p>
+            ) : (
+              <TheQuocTe
+                payUrl={qr.payUrl}
+                soTien={hold.amount.total_vnd}
+                lang={lang}
+                conGiay={remainingSeconds}
+                onDaTra={setTheDaTra}
+                onDoiCach={() => setQr(null)}
+              />
+            )
+          ) : qr ? (
             // Mã QR thanh toán. Máy tính: khách giơ điện thoại quét. Điện
             // thoại: không tự quét được màn hình của chính mình, nên có nút mở
             // thẳng trang thanh toán ở thẻ mới — thẻ này vẫn tự chuyển sang vé.
@@ -1537,11 +1565,15 @@ export function CustomerBookingCheckout({
                 thẳng xuống nền xanh đậm (1,8:1). */}
             <legend className="rounded bg-[#f4f0e7] px-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#356957]">{t("Trả tiền thế nào", "How to pay")}</legend>
             <label className="flex min-h-11 items-start gap-3 text-sm text-[#27362f]">
-              <input type="radio" name="cach-tra-tien" checked={!payAtSite} onChange={() => setPayAtSite(false)} className="mt-1" />
+              <input type="radio" name="cach-tra-tien" checked={!payAtSite && !traThe} onChange={() => { setPayAtSite(false); setTraThe(false); }} className="mt-1" />
               <span><strong className="font-bold">{t("Quét mã QR (nên chọn)", "QR code (recommended)")}</strong> {t("— quét bằng camera hoặc Zalo trong 15 phút giữ chỗ, vé có ngay.", "— scan with your camera within the 15-minute hold and get your ticket at once.")}</span>
             </label>
             <label className="mt-3 flex min-h-11 items-start gap-3 text-sm text-[#27362f]">
-              <input type="radio" name="cach-tra-tien" checked={payAtSite} onChange={() => setPayAtSite(true)} className="mt-1" />
+              <input type="radio" name="cach-tra-tien" checked={traThe} onChange={() => { setPayAtSite(false); setTraThe(true); }} className="mt-1" />
+              <span><strong className="font-bold">{t("Thẻ quốc tế", "International card")}</strong> {t("— Visa, Mastercard, JCB, Amex. Ở bản trình diễn này là thanh toán thử, không trừ tiền.", "— Visa, Mastercard, JCB, Amex. In this demo it is a test payment; nothing is charged.")}</span>
+            </label>
+            <label className="mt-3 flex min-h-11 items-start gap-3 text-sm text-[#27362f]">
+              <input type="radio" name="cach-tra-tien" checked={payAtSite} onChange={() => { setPayAtSite(true); setTraThe(false); }} className="mt-1" />
               <span><strong className="font-bold">{t("Trả tại điểm", "Pay on site")}</strong> {t("— giữ chỗ ngay, tới nơi đưa mã cho nhân viên rồi trả tiền mặt.", "— hold now, then show the code at the gate and pay in cash.")}</span>
             </label>
             {/* Liên hệ bắt buộc ở cả hai lối: nó là đường mở lại vé ở trang
@@ -1568,10 +1600,10 @@ export function CustomerBookingCheckout({
             className="mt-4 min-h-12 w-full rounded-full bg-[#d58c35] px-6 font-extrabold text-[#151a17] disabled:opacity-50"
           >
             {pending === "confirm"
-              ? payAtSite ? t("Đang phát hành vé…", "Issuing tickets…") : t("Đang tạo mã QR…", "Creating QR code…")
+              ? payAtSite ? t("Đang phát hành vé…", "Issuing tickets…") : traThe ? t("Đang mở khung thẻ…", "Opening card form…") : t("Đang tạo mã QR…", "Creating QR code…")
               : remainingSeconds <= 0
                 ? t("Giữ chỗ đã hết hạn", "Hold has expired")
-                : payAtSite ? t("Giữ chỗ, trả tiền tại điểm", "Hold, pay on site") : t("Lấy mã QR thanh toán", "Get payment QR code")}
+                : payAtSite ? t("Giữ chỗ, trả tiền tại điểm", "Hold, pay on site") : traThe ? t("Trả bằng thẻ quốc tế", "Pay by card") : t("Lấy mã QR thanh toán", "Get payment QR code")}
           </button>
           </div>
           )}

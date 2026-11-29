@@ -158,7 +158,8 @@ test.describe("CUS-06 anonymous ERP-backed booking", () => {
     await expect(page.getByRole("heading", { name: /Đặt vé và giữ chỗ/i })).toBeVisible();
     await expect(page.getByText(/Giữ chỗ 15 phút, quét mã QR là xong/i)).toBeVisible();
     // Lời hứa không đổi và là lời hứa quan trọng nhất trên trang này: không
-    // bao giờ hỏi số thẻ hay tài khoản ngân hàng. Ô liên hệ thì có, và cố ý
+    // bao giờ tự hỏi số thẻ hay tài khoản ngân hàng. Khung thẻ thử (VN-06) chỉ
+    // hiện khi khách tự chọn "Thẻ quốc tế", xem bài ngay dưới. Ô liên hệ thì có, và cố ý
     // có — nó là đường lấy lại vé duy nhất khi hệ thống chưa gửi được tin.
     await expect(page.getByLabel(/số thẻ|thẻ tín dụng|tài khoản ngân hàng|cvv/i)).toHaveCount(0);
 
@@ -216,6 +217,70 @@ test.describe("CUS-06 anonymous ERP-backed booking", () => {
     await expect(page.getByTestId("giu-cho-da-xong")).toContainText("Đã thanh toán");
     await expect(page.getByText("Còn lại", { exact: true })).toHaveCount(0);
     await expect(page.getByText(/Giữ chỗ 15 phút, quét mã QR là xong/i)).toHaveCount(0);
+  });
+
+  test("VN-06: thẻ quốc tế giả lập kiểm Luhn tại chỗ, số thẻ không rời trình duyệt", async ({ page }, testInfo) => {
+    const thanGui: string[] = [];
+    let daXacNhan = false;
+    page.on("request", (r) => {
+      const than = r.postData();
+      if (than) thanGui.push(than);
+    });
+    await page.route("**/api/customer-booking-qr-payments**", async (route) => {
+      const request = route.request();
+      if (request.url().includes("/xac-nhan")) {
+        daXacNhan = true;
+        expect(request.postDataJSON()).toEqual({ phieu: "phieu-thu" });
+        await route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ accepted: true, duplicate: false, order: { id: "x", code: "NBJ-THE000000001", status: "confirmed" }, payment: { status: "succeeded", mode: "qr-transfer" }, tickets: [] }) });
+        return;
+      }
+      if (request.method() === "POST") {
+        await route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ accepted: true, pay_url: "http://localhost/thanh-toan/phieu-thu", expires_at: new Date(Date.now() + 15 * 60_000).toISOString() }) });
+        return;
+      }
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(!daXacNhan ? { accepted: true, paid: false } : {
+          accepted: true,
+          paid: true,
+          order: { id: "50000000-0000-4000-8000-000000000009", code: "NBJ-THE000000001", status: "confirmed" },
+          payment: { id: "80000000-0000-4000-8000-000000000009", status: "succeeded", mode: "qr-transfer", amount_due_vnd: 0 },
+          tickets: [{ ticketId: "90000000-0000-4000-8000-000000000009", ticketCode: "WEB-THE000000001", siteId: "10000000-0000-4000-8000-000000000001", validOn: "2026-08-21", entriesAllowed: 1, guestGroup: "adult", status: "issued" }],
+        }),
+      });
+    });
+
+    await page.goto("/checkout?package=heritage-day");
+    await page.getByRole("button", { name: /Khung .*còn (khoảng )?12 chỗ/i }).click();
+    await page.getByRole("button", { name: "Giữ chỗ 15 phút" }).click();
+    await page.getByRole("radio", { name: /Thẻ quốc tế/ }).check();
+    await page.getByLabel("Số điện thoại hoặc email").fill("0912345678");
+    await page.getByRole("button", { name: "Trả bằng thẻ quốc tế" }).click();
+
+    const khung = page.getByTestId("the-quoc-te");
+    await expect(khung).toContainText("thanh toán thử");
+    await expect(khung).toContainText("đừng nhập thẻ thật");
+    // Số sai một chữ: báo ngay tại chỗ, không gọi máy chủ.
+    await khung.getByLabel("Số thẻ").fill("4242 4242 4242 4241");
+    await khung.getByLabel("Hạn (tháng/năm)").fill("1230");
+    await khung.getByLabel("CVC").fill("123");
+    await khung.getByLabel("Tên in trên thẻ").fill("test card");
+    await khung.getByRole("button", { name: /^Trả / }).click();
+    await expect(khung.getByRole("alert")).toContainText("Số thẻ chưa đúng");
+    await expect(khung.getByLabel("Số thẻ")).toHaveAttribute("aria-invalid", "true");
+    await khung.screenshot({ path: testInfo.outputPath("khung-the.png") });
+    expect(daXacNhan).toBe(false);
+
+    await khung.getByRole("button", { name: "Dùng thẻ thử" }).click();
+    await expect(khung.getByLabel("Số thẻ")).toHaveValue("4242 4242 4242 4242");
+    await khung.getByRole("button", { name: /^Trả / }).click();
+
+    await expect(page.getByTestId("customer-booking-confirmed")).toContainText("Đã thanh toán bằng thẻ Visa ···· 4242 (thanh toán thử)");
+    await expect(page.getByTestId("customer-booking-confirmed")).toContainText("WEB-THE000000001");
+    expect(daXacNhan).toBe(true);
+    // Không yêu cầu nào mang số thẻ hay CVC đi.
+    expect(thanGui.some((t) => t.includes("42424242") || t.includes("4242 4242") || t.includes("12/30") || t.includes("cvc"))).toBe(false);
   });
 
   test("trả tại điểm vẫn là lối phụ chạy được, và ảnh vé tải về đúng tên", async ({ page }) => {

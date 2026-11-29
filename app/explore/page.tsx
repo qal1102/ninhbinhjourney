@@ -39,7 +39,7 @@ export default async function ExplorePage({
             parent: undefined,
           })
         }
-        veTrangChu={withContinuityContext("/", navigationContext, {
+        veTrangChu={withContinuityContext("/ninh-binh", navigationContext, {
           from: undefined,
           package: undefined,
           parent: undefined,

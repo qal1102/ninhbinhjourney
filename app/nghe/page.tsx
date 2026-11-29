@@ -29,7 +29,7 @@ export default async function NghePage({
       <ThanhDauTrang lang={lang} />
     <main lang={lang} className="min-h-screen bg-[#f4f0e7] px-4 py-8 text-[#151a17] sm:px-8 lg:py-14">
       <nav aria-label={lang === "en" ? "Page navigation" : "Điều hướng trang"} className="mx-auto mb-4 max-w-3xl text-sm font-bold">
-        <Link href={`/?lang=${lang}`} className="text-[#183f34]">
+        <Link href={`/ninh-binh?lang=${lang}`} className="text-[#183f34]">
           ← {lang === "en" ? "Home" : "Về trang chủ"}
         </Link>
       </nav>

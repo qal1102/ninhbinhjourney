@@ -68,7 +68,7 @@ export function SetupState({
             </Link>
           ) : null}
           <Link
-            href="/"
+            href="/ninh-binh"
             className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 font-semibold transition hover:bg-white/10"
           >
             Return to visitor story

@@ -989,11 +989,24 @@ export type ChucNangWeb = {
 
 export const CHUC_NANG_WEB: readonly ChucNangWeb[] = [
   {
+    id: "web-cau-chuyen-viet-nam",
+    nhom: "kham-pha",
+    ten: "Câu chuyện Việt Nam chín vùng",
+    moTa: "Trang chủ mới: cuộn từ Hà Giang vào Phú Quốc, mỗi vùng một bảng màu, một hoạ tiết chuyển động, điểm đang hot và mùa đẹp. Ninh Bình dời sang trang riêng.",
+    duongDan: "/",
+    cacViec: [
+      "Cuộn chậm từ đầu trang: nền đổi màu theo từng vùng, chấm trên dải bản đồ chữ S sáng theo chương đang xem.",
+      "Bấm một chấm trên dải bản đồ để nhảy tới vùng đó.",
+      "Ở chương Ninh Bình, bấm \"Mua vé và lên lịch\" để sang trang Ninh Bình; vùng khác bấm \"Xem\" để mở trang vùng.",
+    ],
+    moi: "29/11",
+  },
+  {
     id: "web-hoi-nhanh",
     nhom: "kham-pha",
     ten: "Hỏi AI, trả lời mọi câu và đặt giúp",
     moTa: "Nút \"✦ Hỏi AI\" ở góc phải mọi trang khách. Câu hay gặp trả lời ngay từ nội dung soạn sẵn; câu tự gõ thì AI của Ninh Bình Journey trả lời, giá và luật đặt chỗ lấy đúng theo web; nhờ đặt thì AI điền sẵn đơn.",
-    duongDan: "/",
+    duongDan: "/ninh-binh",
     cacViec: ["Bấm \"Hỏi AI\", gõ một câu bất kỳ như \"Ninh Bình có đặc sản gì?\": câu trả lời có nhãn AI.", "Bấm nút micro để hỏi bằng giọng nói; đầu khung ghi trang bạn đang xem.", "Bấm câu mẫu \"Đặt giúp mình gói Gia đình khám phá thứ bảy này…\": AI điền đơn, bấm \"Mở đơn đã điền\" là trang đặt vé mở sẵn ngày và số người."],
     moi: "11/10",
   },
@@ -1002,8 +1015,8 @@ export const CHUC_NANG_WEB: readonly ChucNangWeb[] = [
     nhom: "kham-pha",
     ten: "Bản đồ mười lăm điểm đến",
     moTa: "Bản đồ riêng của Ninh Bình Journey, núi đá vôi nổi khối 3D: bấm tên một nơi là bản đồ nghiêng và bay tới đó.",
-    duongDan: "/#map",
-    cacViec: ["Kéo xuống khối bản đồ ở trang chủ: bản đồ mở nghiêng, lia chậm qua dãy núi.", "Bấm một tên trong danh sách: bản đồ bay tới, hiện thời gian tham quan và mức đi bộ.", "Bấm 2D hoặc 3D ngay dưới nút phóng to để đổi góc nhìn."],
+    duongDan: "/ninh-binh#map",
+    cacViec: ["Kéo xuống khối bản đồ ở trang Ninh Bình: bản đồ mở nghiêng, lia chậm qua dãy núi.", "Bấm một tên trong danh sách: bản đồ bay tới, hiện thời gian tham quan và mức đi bộ.", "Bấm 2D hoặc 3D ngay dưới nút phóng to để đổi góc nhìn."],
     moi: "11/10",
   },
   {
@@ -1044,7 +1057,7 @@ export const CHUC_NANG_WEB: readonly ChucNangWeb[] = [
     nhom: "kham-pha",
     ten: "Tiếng Việt và tiếng Anh",
     moTa: "Mọi trang khách có hai thứ tiếng; đổi một lần là giữ nguyên khi chuyển trang hay tải lại.",
-    duongDan: "/",
+    duongDan: "/ninh-binh",
     cacViec: ["Bấm nút VI / EN ở góc trên.", "Chuyển sang Khám phá, Gói, trang điểm đến: chữ vẫn giữ tiếng đã chọn."],
   },
   {
@@ -1273,11 +1286,11 @@ export const CHUC_NANG_WEB: readonly ChucNangWeb[] = [
   {
     id: "web-suong",
     nhom: "hieu-ung",
-    ten: "Sương trôi trên ảnh đầu trang chủ",
+    ten: "Sương trôi trên ảnh đầu trang Ninh Bình",
     moTa: "Sương phủ núi đá, rê chuột thì sương tách theo, cuộn xuống thì các điểm đến hiện dần ra.",
-    duongDan: "/",
+    duongDan: "/ninh-binh",
     cacViec: [
-      "Mở trang chủ, đứng yên vài giây nhìn sương trôi ngang qua núi.",
+      "Mở trang Ninh Bình, đứng yên vài giây nhìn sương trôi ngang qua núi.",
       "Rê chuột qua ảnh: sương rẽ ra quanh con trỏ. Cuộn xuống chậm: sương dày lên rồi nhường chỗ cho các điểm đến.",
     ],
   },
@@ -1302,7 +1315,7 @@ export const CHUC_NANG_WEB: readonly ChucNangWeb[] = [
     nhom: "hieu-ung",
     ten: "Câu chuyện Tràng An, thuyền đi theo cuộn",
     moTa: "Cuộn tới đâu, con thuyền trên tuyến đi tới đó, qua từng chặng hang và đền. Từ 08/10 có cả trên điện thoại.",
-    duongDan: "/#cau-chuyen-trang-an",
+    duongDan: "/ninh-binh#cau-chuyen-trang-an",
     moi: "08/10",
     cacViec: ["Cuộn chậm qua khối Tràng An: thuyền nhỏ ở đường tiến độ chạy theo, mỗi chặng đổi ảnh và lời kể."],
   },
@@ -1328,9 +1341,9 @@ export const CHUC_NANG_WEB: readonly ChucNangWeb[] = [
     nhom: "hieu-ung",
     ten: "Con trỏ theo ngữ cảnh",
     moTa: "Đưa chuột vào dải tuyến, thẻ điểm đến, ảnh gói: con trỏ hiện chữ Kéo, Xem, Mở.",
-    duongDan: "/#destinations-highlights",
+    duongDan: "/ninh-binh#destinations-highlights",
     chiMayTinh: true,
-    cacViec: ["Rê chuột lên dải tuyến hay ảnh điểm đến ở trang chủ: nhãn \"Kéo\", \"Xem\" đi theo con trỏ; rời ra là tắt."],
+    cacViec: ["Rê chuột lên dải tuyến hay ảnh điểm đến ở trang Ninh Bình: nhãn \"Kéo\", \"Xem\" đi theo con trỏ; rời ra là tắt."],
   },
   {
     id: "web-ben-do",

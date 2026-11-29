@@ -50,7 +50,7 @@ test("hero depth remains legible and geometry-stable at the required widths", as
     { width: 390, height: 844 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto("/?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
+    await page.goto("/ninh-binh?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
     await waitForHero(page, "full");
 
     const start = await page.evaluate(() => {
@@ -184,7 +184,7 @@ test("reduced motion exposes the complete static hero and static cinematic fallb
   await prepareReadOnlyHero(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?lang=en&presentation=1", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=en&presentation=1", { waitUntil: "domcontentloaded" });
   await waitForHero(page, "reduced");
 
   const hero = page.locator("[data-hero-scene]");

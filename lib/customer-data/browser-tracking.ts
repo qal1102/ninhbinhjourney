@@ -48,7 +48,9 @@ function safeValue(value: string | null) {
 }
 
 export function getVisitorPageType(pathname: string) {
-  if (pathname === "/") return "home";
+  if (pathname === "/ninh-binh") return "home";
+  if (pathname === "/") return "viet-nam";
+  if (pathname.startsWith("/vung/")) return "vung";
   if (pathname === "/explore") return "explore";
   if (pathname === "/plan") return "planner";
   if (pathname === "/packages") return "packages";

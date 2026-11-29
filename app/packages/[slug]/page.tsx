@@ -81,7 +81,7 @@ export default async function PackageDetailPage({
           anh: absoluteUrl(hero.src),
           thoiLuongPhut: item.durationMinutes,
           cacDiem: sites.map((site) => site.name[lang]),
-          nhaToChuc: { ten: "Ninh Bình Journey", url: absoluteUrl("/") },
+          nhaToChuc: { ten: "Ninh Bình Journey", url: absoluteUrl("/ninh-binh") },
         })}
       />
       <div className="mx-auto max-w-6xl">

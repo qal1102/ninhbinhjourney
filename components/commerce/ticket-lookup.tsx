@@ -217,7 +217,7 @@ export function TicketLookup({ lang = "vi", children }: { lang?: "vi" | "en"; ch
           trang chủ, hoặc đi xem gói để đặt chuyến mới. */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label={t("Điều hướng trang", "Page navigation")} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
-          <Link href="/" className="text-[#183f34]">
+          <Link href="/ninh-binh" className="text-[#183f34]">
             ← {t("Về trang chủ", "Home")}
           </Link>
           <Link href="/packages" className="text-[#356957]">

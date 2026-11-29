@@ -16,7 +16,7 @@ test.describe("CUS-02 customer behavior collector", () => {
       });
     });
 
-    await page.goto("/?source=organic", { waitUntil: "domcontentloaded" });
+    await page.goto("/ninh-binh?source=organic", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1800);
     expect(requests).toEqual([]);
   });
@@ -45,7 +45,7 @@ test.describe("CUS-02 customer behavior collector", () => {
     });
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/?source=instagram", { waitUntil: "domcontentloaded" });
+    await page.goto("/ninh-binh?source=instagram", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("opening-intro")).toHaveCount(0, {
       timeout: 4000,
     });
@@ -74,7 +74,7 @@ test.describe("CUS-02 customer behavior collector", () => {
       events.some((event) => event.event_name === "scroll_depth_reached"),
     ).toBe(true);
 
-    await page.goto("/?source=instagram", { waitUntil: "domcontentloaded" });
+    await page.goto("/ninh-binh?source=instagram", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("opening-intro")).toHaveCount(0, {
       timeout: 4000,
     });
@@ -94,7 +94,7 @@ test.describe("CUS-02 customer behavior collector", () => {
         product_analytics: "granted",
         policy_version: "analytics-e2e-v1",
       },
-      properties: { page_path: "/", page_type: "home" },
+      properties: { page_path: "/ninh-binh", page_type: "home" },
     });
     expect(JSON.stringify(events)).not.toContain("guest@example.com");
   });

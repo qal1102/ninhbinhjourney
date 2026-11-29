@@ -164,20 +164,20 @@ export function packageCatalogBack(
 ): { href: string; kieu: "trang-chu" | "hanh-trinh" } {
   if (context.from === "home") {
     return {
-      href: withContinuityContext("/", context, { from: undefined, package: undefined, parent: undefined }, "packages"),
+      href: withContinuityContext("/ninh-binh", context, { from: undefined, package: undefined, parent: undefined }, "packages"),
       kieu: "trang-chu",
     };
   }
   const goc = { lang: context.lang, source: context.source };
   return tuLapHanhTrinh || context.from === "plan"
     ? { href: withContinuityContext("/plan", goc), kieu: "hanh-trinh" }
-    : { href: withContinuityContext("/", goc), kieu: "trang-chu" };
+    : { href: withContinuityContext("/ninh-binh", goc), kieu: "trang-chu" };
 }
 
 export function packageDetailBackHref(context: ContinuityContext) {
   if (context.from === "home") {
     return withContinuityContext(
-      "/",
+      "/ninh-binh",
       context,
       { from: undefined, package: undefined, parent: undefined },
       "packages",
@@ -240,7 +240,7 @@ export function destinationBackHref(context: ContinuityContext) {
   }
   if (context.from === "home") {
     return withContinuityContext(
-      "/",
+      "/ninh-binh",
       context,
       { from: undefined, package: undefined, parent: undefined },
       "all-destinations",

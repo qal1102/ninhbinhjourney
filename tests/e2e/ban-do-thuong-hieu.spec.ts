@@ -87,7 +87,7 @@ test.describe("Bản đồ thương hiệu", () => {
     // cùng cả bộ ở khổ điện thoại thì chạm trần 30 giây.
     test.slow();
     await chuanBi(page);
-    await page.goto("/?lang=vi");
+    await page.goto("/ninh-binh?lang=vi");
     // Bản đồ trang chủ chỉ được gắn khi khối `#map` sắp vào khung nhìn
     // (IntersectionObserver, để không kéo gói bản đồ ngay lúc mở trang). Một
     // lần cuộn không phải lúc nào cũng đủ: trang dài, ảnh về dần và mốc cuộn

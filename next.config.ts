@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/erp/van-ban/**": ["./lib/van-ban/phong-chu/*.ttf"],
   },
+  // Ninh Bình là vùng duy nhất vận hành thật, có trang riêng. Chuyển hướng ở đây
+  // để trả đúng mã 308 (trong trang, `app/loading.tsx` làm mọi lượt trả 200).
+  // Next giữ nguyên `?lang=` và `source` khi chuyển.
+  async redirects() {
+    return [{ source: "/vung/ninh-binh", destination: "/ninh-binh", permanent: true }];
+  },
   async headers() {
     return [
       {

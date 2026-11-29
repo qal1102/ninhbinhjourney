@@ -47,7 +47,7 @@ export default async function TrangHoSo({
       {bat ? <ChonTrangVe dangO="luot" lang={lang} /> : null}
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="text-sm font-bold text-[#356957] underline underline-offset-4">
+          <Link href="/ninh-binh" className="text-sm font-bold text-[#356957] underline underline-offset-4">
             ← {ch(lang, "Về trang chủ", "Home")}
           </Link>
         </div>

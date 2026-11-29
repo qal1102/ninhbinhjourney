@@ -139,7 +139,7 @@ test("experience portals preserve language and source, then offer a stable retur
   page,
 }) => {
   await installViewTransitionProbe(page);
-  await page.goto(`/?lang=en&source=${CONTINUITY_SOURCE}`, {
+  await page.goto(`/ninh-binh?lang=en&source=${CONTINUITY_SOURCE}`, {
     waitUntil: "domcontentloaded",
   });
   await waitForClientRouter(page);
@@ -171,7 +171,7 @@ test("experience portals preserve language and source, then offer a stable retur
   // "luôn có một đường về giữ nguyên ngôn ngữ và nguồn", không phải bảy chữ
   // cụ thể; nhãn còn đổi nữa, hợp đồng thì không.
   await page.locator("[data-world-back]").first().click();
-  await expect(page).toHaveURL(/\/?\?lang=en&source=page-continuity-e2e$/);
+  await expect(page).toHaveURL(/\/ninh-binh\?lang=en&source=page-continuity-e2e$/);
   await expect.poll(() => transitionCount(page)).toBeGreaterThan(beforeReturn);
   await expect
     .poll(() => recordedAnimationNames(page))
@@ -288,7 +288,7 @@ test.describe("motion-enabled continuity", () => {
   }) => {
     test.setTimeout(45_000);
     await installViewTransitionProbe(page);
-    await page.goto(`/?lang=en&source=${CONTINUITY_SOURCE}`, {
+    await page.goto(`/ninh-binh?lang=en&source=${CONTINUITY_SOURCE}`, {
       waitUntil: "domcontentloaded",
     });
     await waitForClientRouter(page);

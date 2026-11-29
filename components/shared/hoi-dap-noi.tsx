@@ -32,7 +32,7 @@ type Tin = {
   moi?: boolean;
 };
 
-const AN_O = ["/erp", "/kiosk", "/xep-hang"];
+const AN_O = ["/erp", "/kiosk", "/xep-hang", "/vung"];
 
 function ngonNguTrang(): NgonNgu {
   const main = document.querySelector("main[lang]")?.getAttribute("lang");
@@ -160,7 +160,8 @@ export function HoiDapNoi() {
     cuoi.current?.scrollIntoView({ block: "end" });
   }, [tin, dangHoi]);
 
-  if (AN_O.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
+  // Trang chủ chín vùng và trang vùng: trợ lý mới biết Ninh Bình, ẩn tới VN-09.
+  if (pathname === "/" || AN_O.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
 
   const t = (k: keyof typeof CHU) => CHU[k][lang];
   const themLang = (href: string) => (href.includes("lang=") ? href : `${href}${href.includes("?") ? "&" : "?"}lang=${lang}`);
@@ -212,7 +213,7 @@ export function HoiDapNoi() {
         data-gon={gon ? "true" : undefined}
         style={deDay !== null ? { bottom: deDay } : undefined}
         className={`group fixed right-3 z-[1250] inline-flex min-h-12 min-w-12 items-center justify-center rounded-full border border-[#E7B96A] bg-[#183F34] px-4 text-sm font-extrabold text-white shadow-[0_14px_42px_rgba(10,31,24,.32)] transition-all duration-300 hover:bg-[#24594A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7B96A] motion-reduce:transition-none max-sm:data-[gon=true]:px-0 sm:right-5 ${
-          pathname === "/" ? "bottom-[4.5rem] sm:bottom-[5.25rem]" : "bottom-3 sm:bottom-5"
+          pathname === "/ninh-binh" ? "bottom-[4.5rem] sm:bottom-[5.25rem]" : "bottom-3 sm:bottom-5"
         } ${nhuongCho ? FLOATING_YIELD_CLASS : ""}`}
       >
         <span aria-hidden="true" className="text-base leading-none text-[#E7B96A]">

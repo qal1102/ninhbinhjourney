@@ -35,7 +35,7 @@ export default async function DaiLyPage({
           <p className="mt-4 leading-7 text-[#59654b]">
             Đường dẫn có thể đã gõ thiếu, hoặc khoá đã được cấp lại. Xin liên hệ Ninh Bình Journey để nhận đường dẫn mới.
           </p>
-          <Link href="/" className="mt-6 inline-flex min-h-11 items-center rounded-full border border-[#183f34] px-5 font-bold text-[#183f34]">
+          <Link href="/ninh-binh" className="mt-6 inline-flex min-h-11 items-center rounded-full border border-[#183f34] px-5 font-bold text-[#183f34]">
             Về trang chủ
           </Link>
         </div>

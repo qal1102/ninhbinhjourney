@@ -9,7 +9,9 @@ import {
 
 describe("customer browser tracking contract", () => {
   it("limits collection to visitor-facing surfaces", () => {
-    expect(getVisitorPageType("/")).toBe("home");
+    expect(getVisitorPageType("/ninh-binh")).toBe("home");
+    expect(getVisitorPageType("/")).toBe("viet-nam");
+    expect(getVisitorPageType("/vung/hue")).toBe("vung");
     expect(getVisitorPageType("/destination/tam-coc")).toBe("destination");
     expect(getVisitorPageType("/packages/mot-ngay")).toBe("package");
     expect(getVisitorPageType("/erp/finance")).toBeNull();

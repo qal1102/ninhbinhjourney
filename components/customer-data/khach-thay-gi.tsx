@@ -11,7 +11,7 @@ import type { HoSoKhach } from "@/domain/ho-so-khach";
  */
 
 const CAC_MAN_HINH = [
-  { buoc: "1", ten: "Trang chủ", moTa: "Khách quét QR ở bến, ở khách sạn thì vào đây.", href: "/" },
+  { buoc: "1", ten: "Trang chủ", moTa: "Khách quét QR ở bến, ở khách sạn thì vào đây.", href: "/ninh-binh" },
   { buoc: "2", ten: "Chọn gói và giữ chỗ", moTa: "Chọn ngày, giờ, số khách; giữ chỗ 15 phút.", href: "/packages" },
   { buoc: "3", ten: "Quét QR thanh toán", moTa: "Mã QR hiện ra sau khi giữ chỗ; quét là xong.", href: "/checkout?package=heritage-day" },
   { buoc: "4", ten: "Tra cứu vé", moTa: "Mất trang thì mở lại vé bằng mã đặt chỗ và số điện thoại.", href: "/tra-cuu-ve" },

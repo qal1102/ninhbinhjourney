@@ -52,7 +52,7 @@ function duongDan(dich: TheGioi, lang: "vi" | "en", source: string, duongDanMua:
   if (source) params.set("source", source);
   const goc =
     dich === "travel"
-      ? "/"
+      ? "/ninh-binh"
       : dich === "collaboration"
         ? "/collaborations"
         : dich === "seasonal"

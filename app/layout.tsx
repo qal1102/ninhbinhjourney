@@ -10,24 +10,26 @@ import { CustomerBehaviorTracker } from "@/components/customer-data/customer-beh
 import { CustomerConsentCenter } from "@/components/customer-data/customer-consent-center";
 import { HoiDapNoi } from "@/components/shared/hoi-dap-noi";
 import { SITE_URL } from "@/lib/site-url";
+import { THUONG_HIEU } from "@/content/viet-nam/thuong-hieu";
 
 // Không đặt `alternates.canonical` ở đây: bố cục gốc bọc mọi trang, nên một
 // canonical ở tầng này sẽ khai mọi trang là bản sao của trang chủ.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Ninh Bình Journey",
-  description: "Núi đá vôi, sông nước và cố đô Hoa Lư.",
+  // Tên mặc định là tên cổng chín vùng; trang Ninh Bình tự khai tên riêng.
+  title: THUONG_HIEU.ten.vi,
+  description: THUONG_HIEU.moTaNgan.vi,
   // App của web khách. ERP có app riêng (`app/erp/layout.tsx`), ghi đè trường này.
   manifest: "/manifest.webmanifest",
   applicationName: "Ninh Bình Journey",
   icons: { apple: "/brand/pwa-apple-180.png" },
   appleWebApp: { capable: true, title: "Ninh Bình", statusBarStyle: "default" },
   openGraph: {
-    siteName: "Ninh Bình Journey",
+    siteName: THUONG_HIEU.ten.vi,
     locale: "vi_VN",
     type: "website",
-    title: "Ninh Bình Journey",
-    description: "Núi đá vôi, sông nước và cố đô Hoa Lư.",
+    title: THUONG_HIEU.ten.vi,
+    description: THUONG_HIEU.moTaNgan.vi,
     images: [{ url: "/images/og/ninh-binh-journey.jpg", width: 1200, height: 630 }],
   },
 };

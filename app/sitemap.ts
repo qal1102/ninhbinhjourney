@@ -3,6 +3,7 @@ import { DESTINATIONS } from "@/content/destinations";
 import { DESTINATION_PAGE_SLUGS } from "@/content/landing-destinations";
 import { PACKAGES } from "@/content/packages";
 import { absoluteUrl } from "@/lib/site-url";
+import { CAC_VUNG } from "@/content/viet-nam";
 
 /**
  * Sơ đồ trang cho máy tìm kiếm.
@@ -24,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/ninh-binh"), changeFrequency: "weekly", priority: 0.9 },
+    ...CAC_VUNG.filter((v) => v.trangThai !== "van-hanh").map((v) => ({
+      url: absoluteUrl(v.lienKet),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     { url: absoluteUrl("/explore"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/packages"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/plan"), changeFrequency: "monthly", priority: 0.7 },

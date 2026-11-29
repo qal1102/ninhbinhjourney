@@ -113,3 +113,16 @@ describe("chín vùng Việt Nam", () => {
     expect(trongMua(6, 12, 3)).toBe(false);
   });
 });
+
+describe("ghi công ảnh", () => {
+  it("ảnh nào trong public/images/viet-nam cũng có tác giả và giấy phép", async () => {
+    const { GHI_CONG_ANH } = await import("@/content/viet-nam/ghi-cong-anh");
+    for (const v of CAC_VUNG) {
+      for (const src of [v.anhChinh.src, ...v.diemHot.map((d) => d.anh ?? "")]) {
+        if (!src.startsWith("/images/viet-nam/")) continue;
+        expect(GHI_CONG_ANH[src], src).toBeDefined();
+        expect(GHI_CONG_ANH[src].giayPhep.length, src).toBeGreaterThan(0);
+      }
+    }
+  });
+});

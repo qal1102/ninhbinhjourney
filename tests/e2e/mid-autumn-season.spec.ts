@@ -39,7 +39,7 @@ test.describe("A15-TRUNG-THU-01: cờ mùa Trung thu tính theo đồng hồ th�
     await prepareReadOnly(page);
     await page.clock.setFixedTime(IN_SEASON_INSTANT);
 
-    await page.goto("/?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
+    await page.goto("/ninh-binh?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 12000 });
     await expect(
       page.getByRole("link", { name: "Sự kiện theo mùa · Trung thu" }).first(),
@@ -66,7 +66,7 @@ test.describe("A15-TRUNG-THU-01: cờ mùa Trung thu tính theo đồng hồ th�
     await page.clock.setFixedTime(CLOSED_INSTANT);
 
     // --- Trang chủ: hết Trung thu thì cổng mùa dẫn về kệ mùa (06/10/2026) ---
-    await page.goto("/?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
+    await page.goto("/ninh-binh?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 12000 });
     const closedPortal = page.getByRole("link", { name: "Sự kiện theo mùa · Hoa súng, Trung thu" }).first();
     await expect(closedPortal).toHaveAttribute("href", "/seasonal?lang=vi");

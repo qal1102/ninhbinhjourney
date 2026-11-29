@@ -1,0 +1,279 @@
+/*
+ * Trang chủ chín vùng và trang vùng (kế hoạch VN mục 5, 6).
+ * Nền đổi mượt theo vùng đang xem qua biến --vn-nen; chữ tiêu đề rất lớn bằng
+ * Fraunces; nhãn nhỏ viết hoa giãn chữ; số đo (vĩ độ) bằng chữ đơn cách.
+ */
+
+.vn-goc {
+  background: var(--vn-nen);
+  color: var(--vn-chu);
+  transition:
+    background-color 0.9s ease,
+    color 0.6s ease;
+}
+
+.vn-thuong-hieu {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.vn-nhan-nho {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.vn-so {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.vn-tieu-de-mo {
+  font-family: var(--font-heading);
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-weight: 340;
+  font-size: clamp(3.5rem, 15vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.vn-ten-vung {
+  font-family: var(--font-heading);
+  font-variation-settings: "opsz" 144, "SOFT" 0;
+  font-weight: 380;
+  font-size: clamp(3.5rem, 17vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin-top: 0.35rem;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 1024px) {
+  .vn-ten-vung {
+    font-size: clamp(5.5rem, 9vw, 9.5rem);
+  }
+}
+
+.vn-chu-dan {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  line-height: 1.12;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.vn-tieu-de-ket {
+  font-family: var(--font-heading);
+  font-weight: 360;
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* Ba nơi nên ghé: điện thoại vuốt ngang, máy tính ba cột. */
+.vn-diem-hot {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+.vn-diem-hot::-webkit-scrollbar {
+  display: none;
+}
+.vn-diem {
+  flex: 0 0 min(62vw, 15rem);
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .vn-diem-hot {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.vn-nut-chinh {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 2px solid;
+  padding-bottom: 0.25rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  transition: gap 0.3s ease;
+}
+.vn-nut-chinh:hover {
+  gap: 1.25rem;
+}
+.vn-nut-chinh:focus-visible,
+.vn-keo:focus-visible,
+.vn-thuong-hieu:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.vn-keo {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.vn-keo-mui {
+  display: inline-block;
+  animation: vn-nhun 2.2s ease-in-out infinite;
+}
+
+/* Màn mở đầu: viền chữ S vẽ dần, chín chấm sáng lần lượt Bắc → Nam. */
+.vn-ve-dan {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: vn-ve 2.6s cubic-bezier(0.6, 0.1, 0.2, 1) 0.2s forwards;
+}
+.vn-cham {
+  fill: currentColor;
+  transition: r 0.4s ease;
+}
+[data-mo-dau] .vn-cham {
+  opacity: 0;
+  animation: vn-hien 0.5s ease forwards;
+}
+
+/* Đầu trang: trong suốt ở màn mở đầu, có nền theo màu vùng khi đã vào chương. */
+.vn-dau-trang {
+  transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+}
+.vn-dau-trang[data-da-cuon="true"] {
+  background: color-mix(in srgb, var(--vn-nen) 84%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/* Dải chữ S góc phải dưới trên điện thoại: chỉ hiện khi đang trong các chương. */
+.vn-dai-s {
+  opacity: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--vn-nen) 78%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.vn-dai-s[data-hien="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Vệt đèn xe TP.HCM: nhịp nhanh, chạy liên tục. */
+.vn-vet-den {
+  animation: vn-chay 1.6s linear infinite;
+}
+
+/* Ghim vùng trên bản đồ MapLibre. */
+.vn-ghim {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #f3e6cf;
+}
+.vn-ghim-cham {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #d6a64b;
+  box-shadow: 0 0 0 3px rgba(12, 21, 18, 0.85);
+  transition: transform 0.3s ease;
+}
+/* Tên ghim chỉ hiện ở vùng đang xem, hoặc khi rê chuột, chạm phím tới: chín tên
+   cùng lúc chồng lên nhau ở Hà Nội, Hạ Long, Ninh Bình. */
+.vn-ghim-ten {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.vn-ghim:hover .vn-ghim-ten,
+.vn-ghim:focus-visible .vn-ghim-ten {
+  opacity: 1;
+}
+.vn-ghim[data-dang] .vn-ghim-cham {
+  transform: scale(1.6);
+}
+.vn-ghim[data-dang] .vn-ghim-ten {
+  opacity: 1;
+  font-size: 18px;
+}
+.vn-ghim:focus-visible {
+  outline: 2px solid #d6a64b;
+  outline-offset: 3px;
+}
+
+@keyframes vn-ve {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vn-hien {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vn-nhun {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes vn-chay {
+  to {
+    transform: translateX(320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-goc {
+    transition: none;
+  }
+  .vn-ve-dan {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  [data-mo-dau] .vn-cham {
+    animation: none;
+    opacity: 1;
+  }
+  .vn-keo-mui,
+  .vn-vet-den {
+    animation: none;
+  }
+  .vn-vet-den {
+    transform: translateX(160px);
+  }
+  .vn-nut-chinh {
+    transition: none;
+  }
+}

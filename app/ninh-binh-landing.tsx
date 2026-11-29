@@ -787,7 +787,7 @@ function buildHref(lang: Language, source: string, presentationMode: boolean) {
   params.set("lang", lang);
   if (source) params.set("source", source);
   if (presentationMode) params.set("presentation", "1");
-  return `/?${params.toString()}`;
+  return `/ninh-binh?${params.toString()}`;
 }
 
 function languageUrl(lang: Language, source: string, presentationMode: boolean) {
@@ -798,7 +798,7 @@ function languageUrl(lang: Language, source: string, presentationMode: boolean) 
   if (source) params.set("source", source);
   if (presentationMode) params.set("presentation", "1");
 
-  return `/?${params.toString()}${window.location.hash}`;
+  return `/ninh-binh?${params.toString()}${window.location.hash}`;
 }
 
 function experiencePortalHref(

@@ -72,7 +72,7 @@ test("home intro keeps all four identity words with separated timing, offers a s
 }) => {
   await clearIntroSession(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/?lang=vi&presentation=1", {
+  await page.goto("/ninh-binh?lang=vi&presentation=1", {
     waitUntil: "domcontentloaded",
   });
 
@@ -122,7 +122,7 @@ test("home intro keeps all four identity words with separated timing, offers a s
 test("nút Bỏ qua và phím Escape tắt màn mở đầu ngay", async ({ page }) => {
   await clearIntroSession(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/?lang=vi", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=vi", { waitUntil: "domcontentloaded" });
   const intro = page.getByTestId("opening-intro");
   await expect(intro).toHaveCount(1);
   // Nút chạy cả trước khi trang nạp xong JavaScript (CSS giấu màn ngay), nên
@@ -135,7 +135,7 @@ test("nút Bỏ qua và phím Escape tắt màn mở đầu ngay", async ({ page
   await expect(page.getByText("Lập hành trình", { exact: true }).first()).toBeVisible();
 
   // clearIntroSession xoá cờ ở mọi lần nạp trang, nên lượt sau là lượt ghé mới.
-  await page.goto("/?lang=en", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=en", { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("opening-skip")).toHaveText(/Skip/);
   await expect(async () => {
     await page.keyboard.press("Escape");
@@ -149,7 +149,7 @@ test("home intro does not replay on reload or back-navigation within the same ta
   await clearIntroSession(page);
   // Chế độ giảm chuyển động (mặc định của config) cho tắt nhanh ở 900ms,
   // đủ để bài kiểm chờ intro chạy xong lần đầu mà không phải đợi 6,5 giây.
-  await page.goto("/?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 4000 });
 
   // F5: sessionStorage của tab vẫn còn nguyên qua một lần tải lại trang.
@@ -168,7 +168,7 @@ test("home keeps tourism complete by default and moves seasonal material to its 
 }) => {
   await prepareReadOnlyHome(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
   await waitForHomeLayout(page);
 
   const hero = page.locator("main > section").first();
@@ -194,7 +194,7 @@ test("home keeps tourism complete by default and moves seasonal material to its 
 
 test("top experience portal keeps tourism closed by default and preserves language and source", async ({ page }) => {
   await prepareReadOnlyHome(page);
-  await page.goto("/?lang=en&source=editorial-invite", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=en&source=editorial-invite", { waitUntil: "domcontentloaded" });
   await waitForHomeLayout(page);
 
   const portals = page.locator('[data-experience-portal]');
@@ -249,7 +249,7 @@ test("top experience portal keeps tourism closed by default and preserves langua
     .toBe("none");
   await expect(page.locator("body")).not.toContainText("Moonrise over the Ngo Dong River");
 
-  await page.goto("/?lang=en&source=editorial-invite", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=en&source=editorial-invite", { waitUntil: "domcontentloaded" });
   await waitForHomeLayout(page);
   await page
     .getByRole("link", { name: isMidAutumnSeasonOpen() ? "Seasonal occasions · Mid-Autumn" : "Seasonal occasions · Lilies, Mid-Autumn" })
@@ -270,7 +270,7 @@ test("journey concierge leads to real tourism chapters", async ({
 }) => {
   await prepareReadOnlyHome(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?lang=en&presentation=1", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=en&presentation=1", { waitUntil: "domcontentloaded" });
   await waitForHomeLayout(page);
 
   // QA-P2-09: nút nổi nhường chỗ khi vừa cuộn xuống; nhích lên một chút là nó
@@ -321,7 +321,7 @@ test("home typography, package actions and animated chapters stay inside exact v
 
   for (const width of [224, 320, 390, 1023, 1574]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/?lang=en&presentation=1", { waitUntil: "domcontentloaded" });
+    await page.goto("/ninh-binh?lang=en&presentation=1", { waitUntil: "domcontentloaded" });
     await waitForHomeLayout(page);
 
     const overflow = await page.evaluate(
@@ -440,7 +440,7 @@ test("vertical scrolling keeps the document geometry stable after content settle
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await prepareReadOnlyHome(page);
-  await page.goto("/?lang=en&presentation=1", { waitUntil: "load" });
+  await page.goto("/ninh-binh?lang=en&presentation=1", { waitUntil: "load" });
   await waitForHomeLayout(page);
   await page.waitForTimeout(1_000);
 
@@ -504,7 +504,7 @@ test("mobile gives privacy the fixed layer before revealing the concierge", asyn
   await page.addInitScript(() => {
     window.sessionStorage.setItem("nbj-intro-played", "1");
   });
-  await page.goto("/?lang=en", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=en", { waitUntil: "domcontentloaded" });
   await waitForHomeLayout(page);
 
   const banner = page.getByRole("complementary", { name: "Privacy choice" });
@@ -548,7 +548,7 @@ test("mobile gives privacy the fixed layer before revealing the concierge", asyn
 
 test("cinematic panel uses local MP4 without embedded player controls", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 12000 });
 
   // WEB-PERF-01 (31/08): chỉ còn ĐÚNG MỘT băng video nền -- chủ dự án yêu
@@ -575,7 +575,7 @@ test("cinematic panel uses local MP4 without embedded player controls", async ({
 
 test("route showcase changes image and label with the selected stop", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh?lang=vi&presentation=1", { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 4000 });
 
   const routes = page.locator("#curated-routes [data-route-card]");
@@ -603,7 +603,7 @@ test("language switch updates immediately, persists and preserves source", async
   // Không còn nút bỏ qua intro -- dùng reduced-motion để đi qua khung
   // intro nhanh (CSS rút còn 1,4s), không phải để kiểm reduced-motion.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?lang=vi&source=trang_an");
+  await page.goto("/ninh-binh?lang=vi&source=trang_an");
   await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 4000 });
   await expect(
     page.getByRole("heading", {
@@ -636,7 +636,7 @@ test("language switch updates immediately, persists and preserves source", async
 
 test("Build a route opens the real planner", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?lang=vi&source=trang_an");
+  await page.goto("/ninh-binh?lang=vi&source=trang_an");
   await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 4000 });
   await page.getByRole("link", { name: "Lập hành trình" }).first().click();
   await expect(page).toHaveURL(/\/plan\?lang=vi&source=trang_an/);
@@ -740,7 +740,7 @@ test("NBJ-I06 public surfaces match the experience mode they declare", async ({
     expect(packages.checkoutAvailable).toBe(true);
   }
 
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/ninh-binh", { waitUntil: "domcontentloaded" });
   const home = await readSurfaceConfig(page);
   // Ba bề mặt cùng đọc một hàm nên phải khai giống nhau. Lệch nhau nghĩa là
   // có trang tự dựng logic riêng, đúng cái bẫy đã làm bài này đỏ trường kỳ.
@@ -775,7 +775,7 @@ test("discovery map mode renders a real interactive map, not a static canvas", a
 
 test("captures local responsive evidence", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?lang=vi");
+  await page.goto("/ninh-binh?lang=vi");
   await expect(page.getByTestId("opening-intro")).toHaveCount(0, { timeout: 4000 });
   await page.screenshot({
     path: testInfo.outputPath("home-full-page.png"),
@@ -802,7 +802,7 @@ const THUONG_HIEU_BEN_THU_BA =
 for (const lang of ["vi", "en"] as const) {
   test(`trang chủ ${lang} không còn tên hay ảnh của thương hiệu bên thứ ba`, async ({ page }) => {
     await prepareReadOnlyHome(page);
-    await page.goto(`/?lang=${lang}&presentation=1`, { waitUntil: "domcontentloaded" });
+    await page.goto(`/ninh-binh?lang=${lang}&presentation=1`, { waitUntil: "domcontentloaded" });
     await waitForHomeLayout(page);
     const html = await page.content();
     const trung = html.match(THUONG_HIEU_BEN_THU_BA);

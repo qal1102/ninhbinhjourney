@@ -188,6 +188,7 @@ export const DE_LAM_GI: Record<string, string> = {
   "thong-bao": "Chuông chỉ kêu cho việc cần giám đốc quyết và sự cố đã chuyển cấp. Ít chuông, mà lần nào chuông kêu cũng đáng mở.",
 
   // B.1 Khám phá và lên kế hoạch
+  "web-cau-chuyen-viet-nam": "Khách mở web là thấy cả chín vùng, từ Hà Giang tới Phú Quốc, mỗi vùng có nguồn cho từng dữ kiện. Ninh Bình là nơi bán vé thật; tám vùng còn lại để khách tìm hiểu và để ERP theo dõi.",
   "web-hoi-nhanh": "Một người tư vấn trực cả ngày đêm, giá và luật đặt chỗ lấy đúng từ web. Câu hỏi lặp đi lặp lại thôi chiếm giờ nhân viên; khách muốn đặt thì AI điền sẵn đơn.",
   "web-ban-do": "Mười lăm điểm đến trên bản đồ núi đá nổi khối, khách thấy đường đi và mức đi bộ trước khi tới. Hiểu trước thì ít hỏi lại, ít lạc đường.",
   "web-kham-pha": "Người đi cùng ông bà, người thích leo núi, mỗi người một sức. Bộ lọc giúp khách tự tìm nơi hợp với mình, khỏi gọi điện hỏi từng chỗ.",

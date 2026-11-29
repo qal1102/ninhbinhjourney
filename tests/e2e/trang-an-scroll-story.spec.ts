@@ -27,7 +27,7 @@ async function openStory(
   lang: "vi" | "en",
 ) {
   await prepareStory(page);
-  await page.goto(`/?lang=${lang}&presentation=1`, {
+  await page.goto(`/ninh-binh?lang=${lang}&presentation=1`, {
     waitUntil: "domcontentloaded",
   });
   await expect(page.getByTestId("opening-intro")).toHaveCount(0, {
